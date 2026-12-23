@@ -21,12 +21,35 @@ input,select,button{width:100%;font:inherit;padding:.6rem;border-radius:8px;bord
 button{background:var(--acc);color:var(--bg);border:0;font-weight:700;margin-top:.5rem}
 small,p.m{color:var(--mut)}
 td{padding:.2rem .8rem .2rem 0}
+header{background:#2b1a55;padding:.8rem 1rem;text-align:center}
+header a{color:#ffc53d;font:700 1.3rem Georgia,serif;text-decoration:none}
+main{padding-bottom:5rem}
+.hero{background:#2b1a55;color:#fff;border-radius:16px;padding:1.25rem}
+.hero h2{font:1.6rem/1.25 Georgia,serif}
+.btn{display:inline-block;background:#ffc53d;color:#2b1a55;padding:.6rem 1rem;border-radius:99px;font-weight:700;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0;text-align:center}
+.tiles a{color:var(--ink);text-decoration:none;font-size:.85rem}
+.tiles span{display:block;font-size:1.6rem;background:var(--card);border:1px solid var(--line);border-radius:50%;width:3.6rem;height:3.6rem;line-height:3.5rem;margin:0 auto .3rem}
+.bar{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar a{flex:1;text-align:center;padding:.9rem 0;color:var(--mut);text-decoration:none}
+.bar a[aria-current]{color:var(--acc);font-weight:700}
 </style>
 </head>
 <body>
+<header><a href="#home">🪔 GrahSaathi</a></header>
 <main>
-<h1>🪔 GrahSaathi</h1>
-<p class="m">Free kundali and daily rashifal. Your birth details stay on your device.</p>
+<div id="home" class="page"><div class="hero"><h2>What do your stars say today?</h2><p>Free kundali, rashifal and Mulank. No sign-up.</p><a class="btn" href="#kundali">Make my free kundali</a></div>
+<nav class="tiles" aria-label="Services">
+<a href="#kundali"><span>🪔</span>Kundali</a><a href="#kundali"><span>🌙</span>Rashifal</a><a href="#kundali"><span>🔢</span>Mulank</a>
+<a href="#reports"><span>💍</span>Matching</a><a href="#reports"><span>🔤</span>Name numbers</a><a href="#reports"><span>🧿</span>Nazar</a>
+</nav>
+<section>
+<h2>Today’s rashifal</h2>
+<label>Your rashi<select id="r"></select></label>
+<p id="ro" aria-live="polite"></p>
+</section>
+</div>
+<div id="kundali" class="page" hidden>
 <section>
 <h2>Your kundali</h2>
 <label>Date of birth<input type="date" id="d"></label>
@@ -36,6 +59,20 @@ td{padding:.2rem .8rem .2rem 0}
 <div id="out" aria-live="polite"></div>
 </section>
 <section>
+<h2>Your Mulank (free)</h2>
+<label>Date of birth<input type="date" id="md"></label>
+<p id="mo" aria-live="polite"></p>
+</section>
+</div>
+<div id="reports" class="page" hidden>
+<section>
+<h2>Detailed reports</h2>
+<p><b>Detailed Kundali, ₹299:</b> a fuller reading across life areas.</p>
+<p><b>Marriage Matching, ₹199:</b> a compatibility report for two people.</p>
+<p><b>Name Numerology, ₹99:</b> an analysis of your name’s numbers.</p>
+<small>Coming soon. No payment is taken yet.</small>
+</section>
+<section>
 <h2>🧿 Nazar and a heavy mind</h2>
 <p>These are traditional rituals, done for peace of mind. No ritual is proven to change events, and nobody can honestly promise that it will.</p>
 <p><b>Free:</b> light a diya at dusk, sit quietly for five minutes, and recite a prayer you believe in.</p>
@@ -43,8 +80,11 @@ td{padding:.2rem .8rem .2rem 0}
 <p><b>Detailed 11-day sankalp guide (₹199):</b> daily steps, mantra and a journal. Coming soon.</p>
 <small>For health, money, legal or relationship trouble, please see a qualified professional. Never delay treatment for a ritual.</small>
 </section>
+</div>
+
 <small>For belief and reflection only. Calculations use the Lahiri ayanamsa (approximate). Positions near a sign boundary should be checked with a pandit.</small>
 </main>
+<nav class="bar" aria-label="Pages"><a href="#home">Home</a><a href="#kundali">Free Kundali</a><a href="#reports">Reports</a></nav>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -72,6 +112,19 @@ $('go').onclick=()=>{
  const now=new Date(),h=(Math.floor(sid(lon('Moon',now),now)/30)-Math.floor(moon/30)+12)%12;
  o.innerHTML=`<p><b>Rashi:</b> ${sign(moon)}<br><b>Nakshatra:</b> ${N[Math.floor(moon/(360/27))]}<br><b>Lagna:</b> ${sign(asc)}</p><table>${g.map(x=>`<tr><td>${x[0]}</td><td>${sign(x[1])}</td></tr>`).join('')}</table><p><b>Today:</b> the Moon is in house ${h+1} from your rashi, so ${F[h]}.</p>`;
 };
+for(const [i,n] of R.entries())$('r').add(new Option(n,i));
+const day=()=>{if(!window.Astronomy){$('ro').textContent='Could not load. Please reload.';return}
+const now=new Date(),h=(Math.floor(sid(lon('Moon',now),now)/30)-$('r').value+12)%12;
+$('ro').textContent='Today: '+F[h]+'.'};
+$('r').onchange=day;
+const M=['Surya: leadership and confidence','Chandra: feeling and imagination','Guru: learning and optimism','Rahu: original thinking','Budh: communication and adaptability','Shukra: care, beauty and harmony','Ketu: reflection and intuition','Shani: patience and discipline','Mangal: energy and courage'];
+$('md').onchange=()=>{const v=$('md').value;if(!v){$('mo').textContent='';return}
+const n=(+v.slice(8)-1)%9+1;$('mo').textContent='Mulank '+n+'. Traditionally linked with '+M[n-1]+'.'};
+day();
+const route=()=>{let k=location.hash.slice(1);if(!['kundali','reports'].includes(k))k='home';
+document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==k);
+document.querySelectorAll('.bar a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
