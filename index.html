@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrahSaathi: Free Kundali & Rashifal</title>
+<meta name="claude:search" content="A free Vedic astrology page. Enter birth details to see your Moon sign, nakshatra, lagna, graha positions and today’s rashifal, and read nazar rituals you can do yourself.">
+<style>
+:root{--bg:#fbf5ea;--card:#fff;--ink:#2a1b3d;--mut:#6d6278;--acc:#b4470f;--line:#e8dcc8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17101f;--card:#221930;--ink:#f3ecfa;--mut:#b4a8c2;--acc:#ffa45c;--line:#3a2d4c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17101f;--card:#221930;--ink:#f3ecfa;--mut:#b4a8c2;--acc:#ffa45c;--line:#3a2d4c;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-family:Georgia,serif;color:var(--acc);margin:.5rem 0 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+h2{font-size:1.1rem;margin:0 0 .5rem}
+label{display:block;margin:.5rem 0;color:var(--mut)}
+input,select,button{width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{background:var(--acc);color:var(--bg);border:0;font-weight:700;margin-top:.5rem}
+small,p.m{color:var(--mut)}
+td{padding:.2rem .8rem .2rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>🪔 GrahSaathi</h1>
+<p class="m">Free kundali and daily rashifal. Your birth details stay on your device.</p>
+<section>
+<h2>Your kundali</h2>
+<label>Date of birth<input type="date" id="d"></label>
+<label>Time of birth (IST)<input type="time" id="t"></label>
+<label>Nearest city<select id="c"></select></label>
+<button id="go">Show my kundali</button>
+<div id="out" aria-live="polite"></div>
+</section>
+<section>
+<h2>🧿 Nazar and a heavy mind</h2>
+<p>These are traditional rituals, done for peace of mind. No ritual is proven to change events, and nobody can honestly promise that it will.</p>
+<p><b>Free:</b> light a diya at dusk, sit quietly for five minutes, and recite a prayer you believe in.</p>
+<p><b>Free:</b> on Saturday, donate food to someone who needs it.</p>
+<p><b>Detailed 11-day sankalp guide (₹199):</b> daily steps, mantra and a journal. Coming soon.</p>
+<small>For health, money, legal or relationship trouble, please see a qualified professional. Never delay treatment for a ritual.</small>
+</section>
+<small>For belief and reflection only. Calculations use the Lahiri ayanamsa (approximate). Positions near a sign boundary should be checked with a pandit.</small>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const R='Mesh (Aries),Vrishabh (Taurus),Mithun (Gemini),Kark (Cancer),Simha (Leo),Kanya (Virgo),Tula (Libra),Vrishchik (Scorpio),Dhanu (Sagittarius),Makar (Capricorn),Kumbh (Aquarius),Meen (Pisces)'.split(',');
+const N='Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,Purva Phalguni,Uttara Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,Purva Ashadha,Uttara Ashadha,Shravana,Dhanishta,Shatabhisha,Purva Bhadrapada,Uttara Bhadrapada,Revati'.split(',');
+const C={Delhi:[28.61,77.21],Mumbai:[19.08,72.88],Kolkata:[22.57,88.36],Chennai:[13.08,80.27],Bengaluru:[12.97,77.59],Hyderabad:[17.39,78.49],Pune:[18.52,73.86],Ahmedabad:[23.02,72.57],Jaipur:[26.91,75.79],Lucknow:[26.85,80.95],Patna:[25.59,85.14],Bhopal:[23.26,77.41],Guwahati:[26.14,91.74],Chandigarh:[30.73,76.78],Kochi:[9.93,76.27]};
+for(const k in C)$('c').add(new Option(k));
+const F=['a day to care for yourself; keep plans simple','watch spending and choose words gently','a good day to start that pending task','home matters want your patience','think twice before big decisions','steady effort can clear old work','give time to people close to you','go slow and avoid needless arguments','learn something or ask an elder','focus on work; finish one thing well','notice small gains and thank someone','rest well and do not overcommit'];
+const mod=x=>((x%360)+360)%360;
+const aya=d=>23.853+0.013969*((d-Date.UTC(2000,0,1))/31557600000);
+const lon=(b,d)=>Astronomy.Ecliptic(Astronomy.GeoVector(b,d,true)).elon;
+const sid=(x,d)=>mod(x-aya(d));
+const sign=x=>R[Math.floor(x/30)];
+$('go').onclick=()=>{
+ const o=$('out');
+ if(!$('d').value||!$('t').value){o.textContent='Please enter both date and time of birth.';return}
+ if(!window.Astronomy){o.textContent='Could not load the calculator. Please check your internet and reload.';return}
+ const d=new Date($('d').value+'T'+$('t').value+':00+05:30'),[la,lo]=C[$('c').value],rad=Math.PI/180;
+ const moon=sid(lon('Moon',d),d);
+ const th=mod(Astronomy.SiderealTime(d)*15+lo)*rad,e=23.44*rad;
+ const asc=sid(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*rad)*Math.sin(e)))/rad,d);
+ const T=(d-Date.UTC(2000,0,1,12))/(36525*86400000),rahu=sid(125.0445-1934.1363*T,d);
+ const g=[['Surya','Sun'],['Chandra','Moon'],['Mangal','Mars'],['Budh','Mercury'],['Guru','Jupiter'],['Shukra','Venus'],['Shani','Saturn']].map(([h,b])=>[h,sid(lon(b,d),d)]);
+ g.push(['Rahu',rahu],['Ketu',mod(rahu+180)]);
+ const now=new Date(),h=(Math.floor(sid(lon('Moon',now),now)/30)-Math.floor(moon/30)+12)%12;
+ o.innerHTML=`<p><b>Rashi:</b> ${sign(moon)}<br><b>Nakshatra:</b> ${N[Math.floor(moon/(360/27))]}<br><b>Lagna:</b> ${sign(asc)}</p><table>${g.map(x=>`<tr><td>${x[0]}</td><td>${sign(x[1])}</td></tr>`).join('')}</table><p><b>Today:</b> the Moon is in house ${h+1} from your rashi, so ${F[h]}.</p>`;
+};
+</script>
+</body>
+</html>
