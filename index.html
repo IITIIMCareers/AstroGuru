@@ -5,35 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GrahSaathi: Free Kundali & Rashifal</title>
 <meta name="claude:search" content="A free Vedic astrology page. Enter birth details to see your Moon sign, nakshatra, lagna, graha positions and today’s rashifal, and read nazar rituals you can do yourself.">
-<style>
-:root{--bg:#fbf5ea;--card:#fff;--ink:#2a1b3d;--mut:#6d6278;--acc:#b4470f;--line:#e8dcc8;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17101f;--card:#221930;--ink:#f3ecfa;--mut:#b4a8c2;--acc:#ffa45c;--line:#3a2d4c;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#17101f;--card:#221930;--ink:#f3ecfa;--mut:#b4a8c2;--acc:#ffa45c;--line:#3a2d4c;color-scheme:dark}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main{max-width:34rem;margin:auto;padding:1rem}
-h1{font-family:Georgia,serif;color:var(--acc);margin:.5rem 0 0}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
-h2{font-size:1.1rem;margin:0 0 .5rem}
-label{display:block;margin:.5rem 0;color:var(--mut)}
-input,select,button{width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-button{background:var(--acc);color:var(--bg);border:0;font-weight:700;margin-top:.5rem}
-small,p.m{color:var(--mut)}
-td{padding:.2rem .8rem .2rem 0}
-header{background:#2b1a55;padding:.8rem 1rem;text-align:center}
-header a{color:#ffc53d;font:700 1.3rem Georgia,serif;text-decoration:none}
-main{padding-bottom:5rem}
-.hero{background:#2b1a55;color:#fff;border-radius:16px;padding:1.25rem}
-.hero h2{font:1.6rem/1.25 Georgia,serif}
-.btn{display:inline-block;background:#ffc53d;color:#2b1a55;padding:.6rem 1rem;border-radius:99px;font-weight:700;text-decoration:none}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0;text-align:center}
-.tiles a{color:var(--ink);text-decoration:none;font-size:.85rem}
-.tiles span{display:block;font-size:1.6rem;background:var(--card);border:1px solid var(--line);border-radius:50%;width:3.6rem;height:3.6rem;line-height:3.5rem;margin:0 auto .3rem}
-.bar{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.bar a{flex:1;text-align:center;padding:.9rem 0;color:var(--mut);text-decoration:none}
-.bar a[aria-current]{color:var(--acc);font-weight:700}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header><a href="#home">🪔 GrahSaathi</a></header>
@@ -47,6 +19,13 @@ main{padding-bottom:5rem}
 <h2>Today’s rashifal</h2>
 <label>Your rashi<select id="r"></select></label>
 <p id="ro" aria-live="polite"></p>
+</section>
+<section>
+<h2>How it works</h2>
+<ol><li>Make your free kundali.</li><li>Read your graha, yoga and dasha results.</li><li>Order a detailed report only if you want more depth.</li></ol>
+<details><summary>Is the free kundali really free?</summary><p>Yes. No sign-up and no payment.</p></details>
+<details><summary>Do you store my birth details?</summary><p>No. They stay on your device unless you send them to us in an order.</p></details>
+<details><summary>Are results guaranteed?</summary><p>No. Jyotish is a matter of belief and reflection, not certainty.</p></details>
 </section>
 </div>
 <div id="kundali" class="page" hidden>
@@ -67,10 +46,8 @@ main{padding-bottom:5rem}
 <div id="reports" class="page" hidden>
 <section>
 <h2>Detailed reports</h2>
-<p><b>Detailed Kundali, ₹299:</b> a fuller reading across life areas.</p>
-<p><b>Marriage Matching, ₹199:</b> a compatibility report for two people.</p>
-<p><b>Name Numerology, ₹99:</b> an analysis of your name’s numbers.</p>
-<small>Coming soon. No payment is taken yet.</small>
+<div id="plans"></div>
+<small>Your message opens in WhatsApp, where you can check it before sending. Price and delivery time are confirmed before you pay.</small>
 </section>
 <section>
 <h2>🧿 Nazar and a heavy mind</h2>
@@ -86,45 +63,10 @@ main{padding-bottom:5rem}
 </main>
 <nav class="bar" aria-label="Pages"><a href="#home">Home</a><a href="#kundali">Free Kundali</a><a href="#reports">Reports</a></nav>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-<script>
-const $=id=>document.getElementById(id);
-const R='Mesh (Aries),Vrishabh (Taurus),Mithun (Gemini),Kark (Cancer),Simha (Leo),Kanya (Virgo),Tula (Libra),Vrishchik (Scorpio),Dhanu (Sagittarius),Makar (Capricorn),Kumbh (Aquarius),Meen (Pisces)'.split(',');
-const N='Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,Purva Phalguni,Uttara Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,Purva Ashadha,Uttara Ashadha,Shravana,Dhanishta,Shatabhisha,Purva Bhadrapada,Uttara Bhadrapada,Revati'.split(',');
-const C={Delhi:[28.61,77.21],Mumbai:[19.08,72.88],Kolkata:[22.57,88.36],Chennai:[13.08,80.27],Bengaluru:[12.97,77.59],Hyderabad:[17.39,78.49],Pune:[18.52,73.86],Ahmedabad:[23.02,72.57],Jaipur:[26.91,75.79],Lucknow:[26.85,80.95],Patna:[25.59,85.14],Bhopal:[23.26,77.41],Guwahati:[26.14,91.74],Chandigarh:[30.73,76.78],Kochi:[9.93,76.27]};
-for(const k in C)$('c').add(new Option(k));
-const F=['a day to care for yourself; keep plans simple','watch spending and choose words gently','a good day to start that pending task','home matters want your patience','think twice before big decisions','steady effort can clear old work','give time to people close to you','go slow and avoid needless arguments','learn something or ask an elder','focus on work; finish one thing well','notice small gains and thank someone','rest well and do not overcommit'];
-const mod=x=>((x%360)+360)%360;
-const aya=d=>23.853+0.013969*((d-Date.UTC(2000,0,1))/31557600000);
-const lon=(b,d)=>Astronomy.Ecliptic(Astronomy.GeoVector(b,d,true)).elon;
-const sid=(x,d)=>mod(x-aya(d));
-const sign=x=>R[Math.floor(x/30)];
-$('go').onclick=()=>{
- const o=$('out');
- if(!$('d').value||!$('t').value){o.textContent='Please enter both date and time of birth.';return}
- if(!window.Astronomy){o.textContent='Could not load the calculator. Please check your internet and reload.';return}
- const d=new Date($('d').value+'T'+$('t').value+':00+05:30'),[la,lo]=C[$('c').value],rad=Math.PI/180;
- const moon=sid(lon('Moon',d),d);
- const th=mod(Astronomy.SiderealTime(d)*15+lo)*rad,e=23.44*rad;
- const asc=sid(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*rad)*Math.sin(e)))/rad,d);
- const T=(d-Date.UTC(2000,0,1,12))/(36525*86400000),rahu=sid(125.0445-1934.1363*T,d);
- const g=[['Surya','Sun'],['Chandra','Moon'],['Mangal','Mars'],['Budh','Mercury'],['Guru','Jupiter'],['Shukra','Venus'],['Shani','Saturn']].map(([h,b])=>[h,sid(lon(b,d),d)]);
- g.push(['Rahu',rahu],['Ketu',mod(rahu+180)]);
- const now=new Date(),h=(Math.floor(sid(lon('Moon',now),now)/30)-Math.floor(moon/30)+12)%12;
- o.innerHTML=`<p><b>Rashi:</b> ${sign(moon)}<br><b>Nakshatra:</b> ${N[Math.floor(moon/(360/27))]}<br><b>Lagna:</b> ${sign(asc)}</p><table>${g.map(x=>`<tr><td>${x[0]}</td><td>${sign(x[1])}</td></tr>`).join('')}</table><p><b>Today:</b> the Moon is in house ${h+1} from your rashi, so ${F[h]}.</p>`;
-};
-for(const [i,n] of R.entries())$('r').add(new Option(n,i));
-const day=()=>{if(!window.Astronomy){$('ro').textContent='Could not load. Please reload.';return}
-const now=new Date(),h=(Math.floor(sid(lon('Moon',now),now)/30)-$('r').value+12)%12;
-$('ro').textContent='Today: '+F[h]+'.'};
-$('r').onchange=day;
-const M=['Surya: leadership and confidence','Chandra: feeling and imagination','Guru: learning and optimism','Rahu: original thinking','Budh: communication and adaptability','Shukra: care, beauty and harmony','Ketu: reflection and intuition','Shani: patience and discipline','Mangal: energy and courage'];
-$('md').onchange=()=>{const v=$('md').value;if(!v){$('mo').textContent='';return}
-const n=(+v.slice(8)-1)%9+1;$('mo').textContent='Mulank '+n+'. Traditionally linked with '+M[n-1]+'.'};
-day();
-const route=()=>{let k=location.hash.slice(1);if(!['kundali','reports'].includes(k))k='home';
-document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==k);
-document.querySelectorAll('.bar a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
-addEventListener('hashchange',route);route();
-</script>
+<script src="js/config.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sales.js"></script>
 </body>
 </html>
