@@ -1,0 +1,9 @@
+#side{position:fixed;top:0;bottom:0;left:0;width:250px;overflow-y:auto;background:#19152f;color:#eee7f1;padding:16px;z-index:20;font:14px/1.5 "DM Sans",sans-serif}
+#side a{display:block;color:#eee7f1;text-decoration:none;padding:6px 10px;border-radius:8px}
+#side a:hover,#side a[aria-current]{background:#39234f;color:#f6d99e}
+#side .logo{font:700 24px "Playfair Display",serif;color:#f6d99e}
+#side h4{margin:14px 10px 2px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#b9a6c4}
+#mt{display:none;position:fixed;right:14px;bottom:14px;z-index:30;width:auto;background:#e8b65e;color:#24172b;border:0;border-radius:99px;padding:12px 18px;font-weight:700}
+body{padding-left:250px}#navlinks,.hamb,.bar,#prod,label:has(>#prod),header nav{display:none!important}
+#svc h1{margin:.2rem 0}#svc .m{margin:0}.rel a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none}
+@media(max-width:860px){body{padding-left:0}#side{transform:translateX(-100%);transition:.2s}#side.open{transform:none}#mt{display:block}}
