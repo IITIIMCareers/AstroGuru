@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aaj Ka Rashifal | Kalchakra</title>
+<meta name="claude:search" content="Today's horoscope for all twelve rashis with career, love, money, wellbeing, lucky colour and number.">
+<style>
+body{margin:0 auto;max-width:44rem;padding:1rem;background:#fcf7f0;color:#281d32;font:15px/1.6 system-ui,sans-serif;color-scheme:light}
+h1,h2{font-family:Georgia,serif;line-height:1.25}a{color:#9a5f22}
+section{background:#fffaf4;border:1px solid #eadfd3;border-radius:16px;padding:1rem;margin:1rem 0}
+select{width:100%;font:inherit;padding:.65rem;border-radius:10px;border:1px solid #eadfd3;background:#fff;color:#281d32}
+#sw{display:inline-block;width:1.2rem;height:1.2rem;border-radius:50%;border:1px solid #999;vertical-align:middle}
+</style></head><body>
+<a href="index.html">← Kalchakra</a>
+<h1>आज का राशिफल · Today’s Rashifal</h1><p id="date"></p>
+<section id="colour"></section>
+<label>Your Chandra rashi (Moon sign)<select id="r"></select></label>
+<div id="out" aria-live="polite"></div>
+<p><a href="report.html#kundali">Don’t know your Moon sign? Make your free kundali →</a></p>
+<p><small>Based on the Moon’s current transit, for reflection only. It is not medical or financial advice.</small></p>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const R='Mesh,Vrishabh,Mithun,Kark,Simha,Kanya,Tula,Vrishchik,Dhanu,Makar,Kumbh,Meen'.split(',');
+// house from your rashi: career | love | money | wellbeing
+const H=`Take the lead on one task|Say what you feel, gently|Spend on needs first|Start the day with movement
+Present your work with care|Family talk brings warmth|Good day to review savings|Eat on time
+Follow up and reach out|A message can mend things|Small efforts add up|Stretch and take short walks
+Keep work and home balanced|Give time to home|Avoid rushed property decisions|Protect your rest
+Share a new idea|Plan something playful|Skip speculative risks|Make time for a hobby
+Clear pending work|Choose patience over argument|Check bills and dues|Keep a steady routine
+Work well with partners|Listen before replying|Agree terms in writing|Balance activity and rest
+Double-check details|Avoid sensitive arguments|Postpone big risks|Go slow and drive carefully
+Seek advice from a senior|Share a learning together|Plan long-term|Spend time outdoors
+Show your results|Make time despite work|Track an expected payment|Take breaks between tasks
+Network and ask for help|Meet friends or family|Note new income ideas|Enjoy an active outing
+Finish, don’t start|Offer space and kindness|Watch expenses|Sleep a little earlier`.split('\n').map(x=>x.split('|'));
+// Sunday first: colour, hex, planet, number, occasions
+const W=[['Orange','#f28c28','Surya',1,'interviews and presentations'],['White','#ffffff','Chandra',2,'calm conversations and family time'],['Red','#c62828','Mangal',9,'exercise and bold tasks'],['Green','#2e7d32','Budh',5,'meetings, study and writing'],['Yellow','#f4c20d','Guru',3,'learning, advice and puja'],['Pink','#e8799f','Shukra',6,'dates, gatherings and creative work'],['Dark blue','#1a2a6c','Shani',8,'focused and patient work']];
+const now=new Date(),day=new Date(now.getTime()+198e5).getUTCDay(),w=W[day];
+$('date').textContent=now.toLocaleDateString('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'});
+$('colour').innerHTML=`<h2>आज का शुभ रंग: <span id="sw" style="background:${w[1]}"></span> ${w[0]}</h2><p>Today is ${w[2]}’s day, and tradition links ${w[0].toLowerCase()} with ${w[2]}. Wear it for ${w[4]}.<br>Lucky number: <b>${w[3]}</b></p>`;
+R.forEach((n,i)=>$('r').add(new Option(n,i)));
+function show(){
+if(!window.Astronomy){$('out').textContent='Could not load. Please reload.';return}
+const lon=Astronomy.Ecliptic(Astronomy.GeoVector('Moon',now,true)).elon-23.853-.013969*((now-Date.UTC(2000,0,1))/31557600000);
+const h=(Math.floor(((lon%360)+360)%360/30)-$('r').value+12)%12;
+$('out').innerHTML=['Career · करियर','Love · प्रेम','Money · धन','Wellbeing · स्वास्थ्य'].map((t,i)=>`<section><h2>${t}</h2><p>${H[h][i]}.</p></section>`).join('')}
+$('r').onchange=show;show();
+</script></body></html>
