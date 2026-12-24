@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalchakra Reports</title>
 <meta name="claude:search" content="Full Vedic kundali and numerology reports calculated from your birth details.">
 <style>
@@ -12,9 +12,74 @@ input,select,button{width:100%;font:inherit;padding:.65rem;border-radius:10px;bo
 button{background:#e8b65e;color:#24172b;font-weight:700}
 @media(max-width:700px){aside{width:100%;min-height:0}}
 @media print{aside,form{display:none}}
-</style></head><body>
-<aside><b>Kalchakra</b><a href="#kundali">☸ Kundali</a><a href="#numbers">✧ Ank Jyotish</a><a href="index.html">Home</a></aside>
-<main><h1 id="h"></h1>
+</style>
+/* Kalchakra bubble universe refresh */
+:root{--bubble-ink:#281d32;--bubble-plum:#39234f;--bubble-gold:#e8b65e;--bubble-cream:#fcf7f0;--bubble-line:#eadfd3}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(circle at 8% 12%,#f1d9f0 0 5px,transparent 6px),radial-gradient(circle at 92% 30%,#f7e4bd 0 7px,transparent 8px),radial-gradient(circle at 14% 78%,#e7dff2 0 4px,transparent 5px);background-size:180px 190px}
+@keyframes bubbleFloat{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-9px) translateX(3px)}}
+@keyframes bubblePop{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 0 0 #e8b65e22}50%{box-shadow:0 0 0 10px #e8b65e08}}
+.bubble-deco{position:fixed;z-index:0;pointer-events:none;border-radius:50%;border:1px solid #d9bde4aa;background:linear-gradient(135deg,#fff9 0%,#eadcf344 100%);animation:bubbleFloat 6s ease-in-out infinite}
+.bubble-deco.one{width:42px;height:42px;top:24%;right:2%}.bubble-deco.two{width:22px;height:22px;top:68%;left:2%;animation-delay:-2s}.bubble-deco.three{width:30px;height:30px;bottom:12%;right:8%;animation-delay:-4s}
+section,.product,.feature,.quote{transition:transform .25s ease,box-shadow .25s ease}
+section:hover,.product:hover,.quote:hover{transform:translateY(-3px);box-shadow:0 14px 35px #39243b16}
+button,.btn,.pill,.buy{transition:transform .2s ease,filter .2s ease}
+button:hover,.btn:hover,.pill:hover,.buy:hover{transform:translateY(-2px);filter:saturate(1.12)}
+button:active,.btn:active,.pill:active,.buy:active{transform:scale(.97)}
+#kp-launch{position:fixed;right:22px;bottom:20px;z-index:1001;border:0;border-radius:999px;padding:10px 17px 10px 10px;background:linear-gradient(135deg,#38234f,#684879);color:#fff;box-shadow:0 10px 30px #24142c44;display:flex;align-items:center;gap:10px;font:700 13px system-ui;animation:bubbleFloat 4s ease-in-out infinite}
+#kp-launch .kp-face{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe8b2,#e6b65e);color:#39234f;font-size:23px;border:2px solid #fff8}
+#kp-panel section{padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}#kp-panel{position:fixed;right:22px;bottom:84px;width:min(350px,calc(100vw - 28px));z-index:1002;background:#fffaf4;border:1px solid #e7d7c9;border-radius:23px;box-shadow:0 20px 65px #21152c40;overflow:hidden;display:none;color:#281d32}
+#kp-panel.open{display:block;animation:kpIn .22s ease-out}
+@keyframes kpIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.kp-head{background:radial-gradient(circle at 85% 10%,#76527f,#2b1c42 70%);color:#fff;padding:16px;display:flex;align-items:center;gap:11px}
+.kp-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f2cf8c;color:#342044;font-size:25px;box-shadow:0 0 0 5px #ffffff17}
+.kp-head strong{display:block;font:700 17px Georgia,serif}.kp-head small{color:#e8d9ef}
+.kp-close{margin-left:auto;background:#ffffff1c!important;color:white!important;border:0!important;border-radius:50%!important;width:32px!important;height:32px!important;padding:0!important}
+.kp-body{padding:15px;max-height:320px;overflow:auto}
+.kp-msg{padding:11px 13px;border-radius:16px 16px 16px 4px;background:#f1e8f4;font-size:13px;line-height:1.5;margin:0 0 12px}
+.kp-quick{display:flex;flex-wrap:wrap;gap:7px}.kp-quick button{width:auto!important;margin:0!important;padding:8px 11px!important;border-radius:99px!important;background:#fff!important;border:1px solid #dfcfe4!important;color:#523660!important;font-size:11px!important}
+.kp-answer{margin-top:12px;padding:11px 13px;background:#fff1d8;border-radius:15px;font-size:13px;line-height:1.5}
+.kp-foot{padding:10px 15px;border-top:1px solid #eee2d7;color:#887b89;font-size:10px}
+.visual-heading{display:flex;align-items:center;gap:9px}
+.visual-heading .visual-icon{width:37px;height:37px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#f8e7c4,#eee0f1);font-size:19px}
+.result-visual{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 2px}
+.result-chip{border:1px solid #eadfd3;background:#fffdf9;border-radius:99px;padding:6px 10px;font-size:11px;color:#654c6c}
+.result-note{border-left:3px solid #d5a34e;background:#fff6e6;padding:10px 12px;border-radius:0 12px 12px 0;font-size:12px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:520px){#kp-launch{right:12px;bottom:12px}#kp-panel{right:10px;bottom:76px}}
+
+:root{--bg:#fcf7f0;--card:#fffaf4;--ink:#281d32;--line:#eadfd3;--acc:#70447d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 8%,#f0e4f5,transparent 25%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif;display:flex;flex-wrap:wrap}
+aside{background:linear-gradient(165deg,#211832,#49305c);color:#f7dca6;border:0;width:245px;padding:28px 18px;min-height:100vh;position:sticky;top:0;align-self:flex-start}
+aside b{font:700 1.8rem Georgia,serif;display:block;margin:8px 10px 25px}aside a{display:block;color:#f7edf8;text-decoration:none;padding:12px 14px;margin:7px 0;border-radius:13px;background:#ffffff0a;transition:.2s}aside a:hover{background:#ffffff20;transform:translateX(3px)}
+main{flex:1 1 320px;max-width:900px;padding:35px clamp(18px,4vw,55px) 90px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.25}h1{font-size:clamp(34px,5vw,48px);color:#39234f;margin:0 0 18px}h2{color:var(--acc);font-size:23px}
+main>form>section{background:linear-gradient(140deg,#fffdf9,#fff6e9);border:1px solid #ead9bd;border-radius:25px;padding:25px;box-shadow:0 12px 34px #39243b10}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:21px;margin:16px 0;box-shadow:0 8px 24px #39243b09;transition:.25s}
+#out section{position:relative;overflow:hidden;animation:reportRise .4s both}
+#out section:after{content:"✧";position:absolute;right:17px;top:8px;font-size:50px;color:#ead9f0;pointer-events:none}
+#out section:first-child{background:radial-gradient(circle at 95% 10%,#f3e2f4,transparent 35%),#fffaf4;border-color:#d9c2e2}
+#out h2{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+#out h2:before{content:"✦";display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:13px;background:#f1e5f4;color:#68477a;font-family:system-ui}
+#out section:nth-child(2) h2:before{content:"💼"}#out section:nth-child(3) h2:before{content:"💞"}#out section:nth-child(4) h2:before{content:"💰"}#out section:nth-child(5) h2:before{content:"📈"}#out section:nth-child(6) h2:before{content:"📚"}#out section:nth-child(7) h2:before{content:"🌿"}#out section:nth-child(8) h2:before{content:"🪐"}#out section:nth-child(9) h2:before{content:"🔭"}
+#out p,#out li{line-height:1.75;color:#5e5364}
+#out ul{padding-left:22px}#out li{padding:5px 0}
+input,select,button{width:100%;font:inherit;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);margin:.35rem 0 1rem}
+label{display:block;font-weight:700;color:#594363}
+button{background:linear-gradient(110deg,#f4d08d,#e8b65e);color:#24172b;font-weight:800;border:0;box-shadow:0 6px 18px #b77c2b22;cursor:pointer}
+button:hover{transform:translateY(-2px)}
+.report-orbit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 3px}
+.report-orbit span{display:inline-flex;align-items:center;gap:6px;background:#f4edf6;border:1px solid #e4d5e9;border-radius:99px;padding:7px 11px;font-size:12px;color:#583967}
+.report-orbit i{width:8px;height:8px;border-radius:50%;background:#c99b4d;box-shadow:0 0 0 4px #c99b4d22}
+.status-tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;margin:5px 6px 5px 0}.status-tag.good{background:#e5f4e9;color:#27623a}.status-tag.care{background:#fff0d9;color:#805516}.report-note{background:#fff4df;border-left:4px solid #d6a64f;border-radius:0 13px 13px 0;padding:12px 14px;margin-top:14px;font-size:12px;color:#69533b}
+@keyframes reportRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:700px){aside{position:relative;width:100%;min-height:0;padding:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}aside b{margin:0 10px 0 0}aside a{display:inline-block;margin:0;padding:9px 11px}main{padding:25px 16px 90px}}
+@media print{aside,form,#kp-launch,#kp-panel{display:none!important}body{display:block;background:white}main{max-width:none}}
+</head><body>
+<aside><b>Kalchakra</b><a href="report#kundali">☸ Kundali</a><a href="report#numbers">✧ Ank Jyotish</a><a href="index.html">Home</a></aside>
+<main><h1 id="h">Kundali</h1>
 <form onsubmit="return false"><section>
 <label>Name<input id="n"></label><label>Date of birth<input type="date" id="d"></label>
 <div id="bt"><label>Time of birth (IST)<input type="time" id="t"></label><label>Nearest city (India)<select id="c"></select></label></div>
@@ -81,4 +146,11 @@ if(!d||(!num()&&!t)){$('out').textContent='Please fill in your birth details.';r
 if(!window.Astronomy&&!num()){$('out').textContent='Could not load the calculator. Please reload.';return}
 const who=$('n').value.replace(/[<>&]/g,'');
 $('out').innerHTML=(who?`<h2>Report for ${who}</h2>`:'')+(num()?numbers(who,d):kundali(new Date(d+'T'+t+':00+05:30'),$('c').value))+'<p><small>Based on traditional beliefs, for reflection. It does not predict events. Lahiri ayanamsa (approximate).</small></p>'};
-</script></body></html>
+
+</script>
+
+<div class="bubble-deco one"></div><div class="bubble-deco two"></div><div class="bubble-deco three"></div>
+
+
+<script src="js/fun.js"></script>
+</body></html>
