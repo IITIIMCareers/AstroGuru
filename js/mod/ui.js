@@ -5,3 +5,4 @@ return `<label>${k}${o?`<select data-k="${k}">${o.map(x=>`<option>${x}</option>`
 pick.onchange=show;show();
 $('run').onclick=()=>{const v={};for(const e of $('fields').querySelectorAll('[data-k]')){if(!e.value){$('tres').textContent='Please fill in all fields.';return}v[e.dataset.k]=e.value}
 $('tres').innerHTML=PRODUCTS[pick.value].run(v)};
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>{pick.value=PRODUCTS.findIndex(p=>p.cat===a.dataset.cat);show()}));
