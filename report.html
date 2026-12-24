@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalchakra Reports</title>
+<meta name="claude:search" content="Full Vedic kundali and numerology reports calculated from your birth details.">
+<style>
+:root{--bg:#fcf7f0;--card:#fffaf4;--ink:#281d32;--line:#eadfd3;--acc:#9a5f22;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17132c;--card:#231c3d;--ink:#f5eef8;--line:#3d3157;--acc:#f6d99e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17132c;--card:#231c3d;--ink:#f5eef8;--line:#3d3157;--acc:#f6d99e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif;display:flex;flex-wrap:wrap}
+aside{background:#19152f;color:#f6d99e;width:220px;padding:1rem;min-height:100vh}aside a{display:block;color:#fff;text-decoration:none;padding:.5rem}aside b{font:700 1.5rem Georgia,serif}
+main{flex:1 1 320px;max-width:52rem;padding:1rem}h1,h2,h3{font-family:Georgia,serif;line-height:1.25}h2{color:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin:1rem 0}
+input,select,button{width:100%;font:inherit;padding:.65rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:.25rem 0}
+button{background:#e8b65e;color:#24172b;font-weight:700}
+@media(max-width:700px){aside{width:100%;min-height:0}}
+@media print{aside,form{display:none}}
+</style></head><body>
+<aside><b>☼ Kalchakra</b><a href="#kundali">☸ Kundali Report</a><a href="#numbers">✧ Numerology Report</a><a href="index.html">Home</a></aside>
+<main><h1 id="h"></h1>
+<form onsubmit="return false"><section>
+<label>Name<input id="n"></label><label>Date of birth<input type="date" id="d"></label>
+<div id="bt"><label>Time of birth (IST)<input type="time" id="t"></label><label>Nearest city (India)<select id="c"></select></label></div>
+<button type="button" id="go">Create my report</button></section></form>
+<div id="out" aria-live="polite"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),L=s=>s.split('|');
+const R=L('Mesh|Vrishabh|Mithun|Kark|Simha|Kanya|Tula|Vrishchik|Dhanu|Makar|Kumbh|Meen');
+const C={Delhi:[28.61,77.21],Mumbai:[19.08,72.88],Kolkata:[22.57,88.36],Chennai:[13.08,80.27],Bengaluru:[12.97,77.59],Hyderabad:[17.39,78.49],Pune:[18.52,73.86],Ahmedabad:[23.02,72.57],Jaipur:[26.91,75.79],Lucknow:[26.85,80.95],Patna:[25.59,85.14],Bhopal:[23.26,77.41],Guwahati:[26.14,91.74],Chandigarh:[30.73,76.78],Kochi:[9.93,76.27],Nagpur:[21.15,79.09],Ranchi:[23.34,85.31],Bhubaneswar:[20.30,85.82]};
+for(const k in C)$('c').add(new Option(k));
+const G=L('Surya|Chandra|Mangal|Budh|Guru|Shukra|Shani|Rahu|Ketu');
+const LORD=[2,5,3,1,0,3,5,2,4,6,6,4],EX=[0,1,9,5,3,11,6];
+const THEME=L('self and health|money and family|courage and effort|home and mother|learning and children|work, debts and health|marriage and partnership|sudden change and research|fortune and dharma|career and reputation|gains and friends|expenses and foreign lands');
+const LAGNA=L('direct and quick to act; patience is your growth area|steady and reliable; watch resistance to change|curious and articulate; finish what you start|caring and intuitive; do not absorb every mood|proud and generous; leave room for others|precise and helpful; ease up on self-criticism|fair and sociable; decide without waiting for everyone|intense and perceptive; let small hurts go|optimistic and principled; check details before promising|disciplined and ambitious; rest is part of the work|independent and original; stay close to people|imaginative and kind; set clear limits');
+const IN=L('grows through your own initiative|depends on savings, speech and family support|grows through repeated effort and self-made skill|is tied to home, property and inner comfort|benefits from study, creativity and good judgement|asks for service, routine and handling competition|develops through partners, clients and public dealing|moves through changes and research; keep a buffer|is helped by mentors, ethics and higher learning|shows through action and visible responsibility|can bring gains through networks|may involve expense, distance or behind-the-scenes work');
+const ACT=['lead where you can, without forcing','look after your routine and emotional rest','channel energy into exercise and one hard goal','learn, write and put agreements on paper','study, seek a mentor and avoid over-committing','nurture relationships and budget your comforts','build slowly, keep promises and be patient','test big new ideas in small steps first','simplify, reflect and finish old matters'];
+const mod=x=>((x%360)+360)%360,sg=x=>Math.floor(x/30);
+const sid=(x,d)=>mod(x-23.853-.013969*((d-Date.UTC(2000,0,1))/31557600000));
+const pos=(b,d)=>sid(Astronomy.Ecliptic(Astronomy.GeoVector(b,d,true)).elon,d);
+const planets=d=>{const p=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'].map(b=>pos(b,d)),r=sid(125.0445-1934.1363*((d-Date.UTC(2000,0,1,12))/3155760000000),d);return [...p,r,mod(r+180)]};
+const card=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const fmt=t=>new Date(t).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+const YRS=[7,20,6,10,7,18,16,19,17],DL=[8,5,0,1,2,7,4,6,3],YR=31557600000;
+function periods(start,years,first){return Array.from({length:9},(_,k)=>{const i=(first+k)%9,s=start;start+=years*YRS[i]/120*YR;return{i,s,e:start}})}
+function kundali(d,city){
+const [la,lo]=C[city],r=Math.PI/180,e=23.44*r,th=mod(Astronomy.SiderealTime(d)*15+lo)*r;
+const asc=sg(sid(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*r)*Math.sin(e)))/r,d));
+const P=planets(d),H=i=>(sg(P[i])-asc+12)%12+1;
+const dig=i=>i>6?'':sg(P[i])===EX[i]?'exalted':sg(P[i])===(EX[i]+6)%12?'debilitated':LORD[sg(P[i])]===i?'in own sign':'';
+const rules=i=>THEME.map((_,h)=>h+1).filter(h=>LORD[(asc+h-1)%12]===i);
+const aspects=h=>G.slice(0,7).filter((_,i)=>[7,...({2:[4,8],4:[5,9],6:[3,10]}[i]||[])].includes((h-H(i)+12)%12+1));
+const area=(title,h)=>{const s=(asc+h-1)%12,l=LORD[s],dg=dig(l),inside=G.filter((_,i)=>H(i)===h),as=aspects(h);
+return card(title,`<p>Your ${h}th house is <b>${R[s]}</b>, ruled by <b>${G[l]}</b>, placed in house ${H(l)}${dg?', '+dg:''}. This area ${IN[H(l)-1]}.</p><p>${dg==='exalted'||dg==='in own sign'?'The lord is well placed by sign, a traditional support here.':dg==='debilitated'?'The lord is weak by sign, so tradition advises steady effort here. Cancellation rules are not checked.':'The lord has neither special strength nor weakness by sign.'}</p><p>Graha here: ${inside.join(', ')||'none'}. Aspecting: ${as.join(', ')||'none'}.${[...inside,...as].includes('Guru')?' Guru’s influence is read as protective.':''}${[...inside,...as].includes('Shani')?' Shani’s influence suggests slower, durable results.':''}</p>`)};
+const nk=P[1]/(360/27),first=Math.floor(nk)%9,begin=d.getTime()-(nk%1)*YRS[first]/1*YR,now=Date.now();
+let s=begin,maha;for(let k=0;k<18;k++){const i=(first+k)%9,end=s+YRS[i]*YR;if(end>now){maha={i,s,e:end};break}s=end}
+const subs=periods(maha.s,YRS[maha.i],maha.i).filter(x=>x.e>now).slice(0,5),who=k=>G[DL[k]];
+const row=x=>{const g=DL[x.i],rl=rules(g);return `<li><b>${who(maha.i)} / ${G[g]}</b>, ${fmt(x.s)} to ${fmt(x.e)}: focus on ${THEME[H(g)-1]}${rl.length?' and '+rl.map(h=>THEME[h-1]).join(', '):''}. Advice: ${ACT[g]}.</li>`};
+const shani=(sg(planets(new Date())[6])-sg(P[1])+12)%12,sade={11:'first phase',0:'peak phase',1:'closing phase'}[shani];
+const y=[];if([1,4,7,10].includes((sg(P[4])-sg(P[1])+12)%12+1))y.push('<b>Gajakesari:</b> Guru in a kendra from the Moon, linked with judgement and respect.');
+if(sg(P[0])===sg(P[3]))y.push('<b>Budhaditya:</b> Surya with Budh, linked with intellect.');
+if(sg(P[1])===sg(P[2]))y.push('<b>Chandra-Mangal:</b> linked with enterprise.');
+if([1,4,7,8,12].includes(H(2)))y.push('<b>Manglik placement</b> (from lagna). Many exceptions exist; it is no cause for fear.');
+return card('At a glance',`<p>Lagna <b>${R[asc]}</b> · Moon rashi <b>${R[sg(P[1])]}</b> · Now in <b>${who(maha.i)} mahadasha</b></p><p>You are traditionally described as ${LAGNA[asc]}. Emotionally, your Moon suggests someone ${LAGNA[sg(P[1])].split(';')[0]}.</p>`)
++area('Career',10)+area('Marriage and partnership',7)+area('Money',2)+area('Gains and income',11)+area('Education and children',5)+area('Health and vitality',1)
++card('Your coming periods',`<ul>${subs.map(row).join('')}</ul>`)
++card('Yogas and Sade Sati',`<ul>${y.map(x=>`<li>${x}</li>`).join('')||'<li>None of the yogas checked.</li>'}</ul><p>${sade?'You are in the '+sade+' of Sade Sati. Treat it as a time for discipline.':'You are not in Sade Sati now.'}</p>`)
++card('Planet positions',G.map((g,i)=>`${g}: ${R[sg(P[i])]} ${(P[i]%30).toFixed(1)}°, house ${H(i)}`).join('<br>'))}
+// number: [planet, strengths, watch out, suited work, friendly numbers]
+const N=['Surya|leadership, drive|ego, impatience|management, government, own ventures|1, 3, 9','Chandra|empathy, imagination|mood swings, hesitation|care, hospitality, creative work|1, 2, 7','Guru|learning, optimism|overpromising|teaching, law, advisory|3, 6, 9','Rahu|original thinking, persistence|stubbornness, restlessness|technology, research, engineering|4, 5, 7','Budh|communication, adaptability|scattered effort|sales, media, trade, analytics|1, 5, 6','Shukra|charm, taste, care|indulgence|design, arts, people roles|3, 6, 9','Ketu|analysis, intuition|withdrawal|research, writing, spiritual study|2, 4, 7','Shani|discipline, endurance|delay, overwork|operations, finance, construction|3, 5, 8','Mangal|courage, energy|anger, haste|defence, sport, surgery, technical work|3, 6, 9'].map(L);
+const root=n=>(n-1)%9+1,sum=s=>[...String(s)].reduce((a,c)=>a+(+c||0),0);
+const YEAR=L('start something new|build partnerships|express and learn|lay foundations|accept change|care for home and family|study and reflect|work on money and authority|finish and let go');
+function numbers(name,date){
+const mu=root(+date.slice(8)),bh=root(sum(date)),total=[...name.toUpperCase()].reduce((a,c)=>a+(+'12345835112345781234666517'[c.charCodeAt(0)-65]||0),0);
+const block=(t,n)=>{const x=N[n-1];return card(`${t}: ${n} (${x[0]})`,`<p><b>Strengths:</b> ${x[1]}<br><b>Watch out for:</b> ${x[2]}<br><b>Work that suits:</b> ${x[3]}<br><b>Friendly numbers:</b> ${x[4]}</p>`)};
+const y=new Date().getFullYear()+(new Date().getMonth()===11?1:0),py=root(sum(date.slice(5))+sum(y));
+return block('Mulank, your nature',mu)+block('Bhagyank, your path',bh)+(total?block('Name number',root(total))+card('Name fit',N[mu-1][4].split(', ').includes(String(root(total)))?'Your name number is friendly with your Mulank.':'Your name number is not in your Mulank’s friendly list. This is no reason to change your name.'):'')
++card(`Your ${y}: personal year ${py}`,`<p>Theme: ${YEAR[py-1]}.</p><ul>${Array.from({length:12},(_,m)=>`<li>${new Date(y,m).toLocaleString('en-IN',{month:'long'})}: ${YEAR[root(py+m+1)-1]}</li>`).join('')}</ul>`)}
+const num=()=>location.hash==='#numbers';
+const route=()=>{$('h').textContent=num()?'Numerology Report':'Kundali Report';$('bt').hidden=num();$('out').innerHTML=''};
+addEventListener('hashchange',route);route();
+$('go').onclick=()=>{const d=$('d').value,t=$('t').value;
+if(!d||(!num()&&!t)){$('out').textContent='Please fill in your birth details.';return}
+if(!window.Astronomy&&!num()){$('out').textContent='Could not load the calculator. Please reload.';return}
+const who=$('n').value.replace(/[<>&]/g,'');
+$('out').innerHTML=(who?`<h2>Report for ${who}</h2>`:'')+(num()?numbers(who,d):kundali(new Date(d+'T'+t+':00+05:30'),$('c').value))+'<p><small>Based on traditional beliefs, for reflection. It does not predict events. Lahiri ayanamsa (approximate).</small></p>'};
+</script></body></html>
