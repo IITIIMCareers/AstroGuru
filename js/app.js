@@ -22,7 +22,7 @@ const M=['Surya: leadership and confidence','Chandra: feeling and imagination','
 $('md').onchange=()=>{const v=$('md').value;if(!v){$('mo').textContent='';return}
 const n=(+v.slice(8)-1)%9+1;$('mo').textContent='Mulank '+n+'. Traditionally linked with '+M[n-1]+'.'};
 day();
-const route=()=>{let k=location.hash.slice(1);if(!['kundali','reports'].includes(k))k='home';
+const route=()=>{let k=location.hash.slice(1);if(!['kundali','reports','tools'].includes(k))k='home';
 document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==k);
 document.querySelectorAll('.bar a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',route);route();

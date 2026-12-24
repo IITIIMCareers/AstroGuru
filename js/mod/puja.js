@@ -1,0 +1,2 @@
+const PUJA={'New beginning':['Ganesh Puja','Om Gan Ganapataye Namah'],'Peace of mind':['Shiva Puja','Om Namah Shivaya'],'Home and prosperity':['Lakshmi Puja','Om Shreem Mahalakshmyai Namah'],'Studies':['Saraswati Puja','Om Aim Saraswatyai Namah'],'Courage':['Hanuman Puja','Om Ham Hanumate Namah']};
+add('Puja','Puja Recommendation',[['purpose',Object.keys(PUJA)]],v=>`<b>${PUJA[v.purpose][0]}</b><br>Mantra: ${PUJA[v.purpose][1]}`);
