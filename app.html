@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrahSaathi: Free Kundali & Rashifal</title>
+<meta name="claude:search" content="A free Vedic astrology page. Enter birth details to see your Moon sign, nakshatra, lagna, graha positions and today’s rashifal, and read nazar rituals you can do yourself.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">☼ GrahSaathi</a><nav aria-label="Top"><a href="#kundali">Kundali</a><a href="#tools">Products</a><a href="#reports">Reports</a></nav></header>
+<main>
+<div id="kundali" class="page">
+<section>
+<h2>Today’s rashifal</h2>
+<label>Your rashi<select id="r"></select></label>
+<p id="ro" aria-live="polite"></p>
+</section>
+<section>
+<h2>Your kundali</h2>
+<label>Date of birth<input type="date" id="d"></label>
+<label>Time of birth (IST)<input type="time" id="t"></label>
+<label>Nearest city<select id="c"></select></label>
+<button id="go">Show my kundali</button>
+<div id="out" aria-live="polite"></div>
+</section>
+<section>
+<h2>Your Mulank (free)</h2>
+<label>Date of birth<input type="date" id="md"></label>
+<p id="mo" aria-live="polite"></p>
+</section>
+</div>
+<div id="tools" class="page" hidden><section><h2>All tools</h2><label>Choose<select id="prod"></select></label><div id="fields"></div><button id="run">Show result</button><div id="tres" aria-live="polite"></div></section></div>
+<div id="reports" class="page" hidden>
+<section>
+<h2>Detailed reports</h2>
+<div id="plans"></div>
+<small>Your message opens in WhatsApp, where you can check it before sending. Price and delivery time are confirmed before you pay.</small>
+</section>
+<section>
+<h2>🧿 Nazar and a heavy mind</h2>
+<p>These are traditional rituals, done for peace of mind. No ritual is proven to change events, and nobody can honestly promise that it will.</p>
+<p><b>Free:</b> light a diya at dusk, sit quietly for five minutes, and recite a prayer you believe in.</p>
+<p><b>Free:</b> on Saturday, donate food to someone who needs it.</p>
+<p><b>Detailed 11-day sankalp guide (₹199):</b> daily steps, mantra and a journal. Coming soon.</p>
+<small>For health, money, legal or relationship trouble, please see a qualified professional. Never delay treatment for a ritual.</small>
+</section>
+</div>
+
+<small>For belief and reflection only. Calculations use the Lahiri ayanamsa (approximate). Positions near a sign boundary should be checked with a pandit.</small>
+</main>
+<nav class="bar" aria-label="Pages"><a href="index.html">Home</a><a href="#kundali">Free Kundali</a><a href="#tools">Tools</a><a href="#reports">Reports</a></nav>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sales.js"></script>
+<script src="js/mod/core.js"></script>
+<script src="js/mod/numerology.js"></script>
+<script src="js/mod/vastu.js"></script>
+<script src="js/mod/muhurat.js"></script>
+<script src="js/mod/kundali.js"></script>
+<script src="js/mod/gemstone.js"></script>
+<script src="js/mod/puja.js"></script>
+<script src="js/mod/horoscope.js"></script>
+<script src="js/mod/services.js"></script>
+<script src="js/mod/ui.js"></script>
+</body>
+</html>
