@@ -24,22 +24,23 @@ footer{padding:32px 0 20px}.footer-top{display:flex;justify-content:space-betwee
 @media(max-width:620px){.wrap{width:min(100% - 34px,500px)}nav{height:68px}.navlinks{display:none;position:absolute;top:67px;left:0;right:0;background:#211832;padding:20px 24px;flex-direction:column}.navlinks.open{display:flex}.hamb{display:block}.navright .pill{display:none}.hero{grid-template-columns:1fr;padding:40px 0 30px}.hero h1{font-size:48px}.cosmos{height:285px}.zodiac{width:260px}.features{grid-template-columns:repeat(2,1fr);gap:15px 0;padding:17px 5px}.feature:nth-child(2){border-right:0}.feature:nth-child(-n+2){padding-bottom:14px;border-bottom:1px solid #e8d8c7}.feature:nth-child(n+3){padding-top:14px}.product-heading{align-items:start;gap:12px}.product-heading .section-head h2{font-size:29px}.products{gap:11px}.product-art{height:120px}.product-body{padding:12px}.product h3{font-size:16px}.product p{font-size:10px}.buy{padding:8px 10px}.service-band{grid-template-columns:1fr;padding:24px}.service-band h2{font-size:30px}.service-list{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}.cta{padding:25px;align-items:flex-start;flex-direction:column}.cta h2{font-size:24px}.footer-top{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.copyright{gap:10px;flex-direction:column}}
 a.buy{display:inline-block}
 .pform{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pform input{font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;min-width:220px}.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}.pgrid .feature{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px}
+nav .hamb{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;flex-direction:column;gap:12px;background:#19152f;border:1px solid #ffffff33;border-radius:14px;padding:16px 24px;z-index:9}.navlinks.open{display:flex}.product-art svg{position:relative}#pr .feature{position:relative}#pr .num{display:block;font:600 30px "Playfair Display",serif;color:#9a5f22}#pr .q{display:block;font-size:14px;font-weight:700;text-transform:capitalize;color:var(--ink);margin-top:4px}.why{position:absolute;top:6px;right:8px;border:1px solid var(--line);background:none;border-radius:50%;width:24px;height:24px;color:#59376e}#tip{border:0;border-radius:16px;padding:24px;max-width:320px;color:#281d32;background:#fffaf4}#tip::backdrop{background:#0008}#tip button{float:right;border:0;background:none;font-size:24px;color:#281d32}
 </style>
 </head>
 <body>
 <div class="hero-shell" id="top">
  <div class="wrap">
   <nav>
-   <a class="brand" href="#top"><span class="brand-mark">☼</span> Kalchakra</a>
-   <div class="navlinks" id="navlinks"><a href="#products">Products</a><a href="#about">About</a><a href="#faq">FAQs</a></div>
-   <div class="navright"><a class="cart" href="#products" aria-label="Cart">♧</a><a class="pill" href="report.html#kundali">Get Started</a><button class="hamb" id="hamb" aria-label="Open menu">☰</button></div>
+   <div style="display:flex;align-items:center;gap:12px"><button class="hamb" id="hamb" aria-label="Open menu">☰</button><a class="brand" href="#top">Kalchakra</a></div>
+   <div class="navlinks" id="navlinks"><a href="#you">Know Yourself</a><a href="report.html#kundali">Kundali</a><a href="report.html#numbers">Ank Jyotish</a></div>
+   <div class="navright"><a class="cart" href="#products" aria-label="Cart">♧</a><a class="pill" href="report.html#kundali">Get Started</a></div>
   </nav>
   <div class="hero">
    <div>
     <div class="eyebrow">Ancient wisdom · A modern perspective</div>
     <h1>Discover Your<br><span>Cosmic</span> Blueprint</h1>
     <p class="hero-copy">Personalized astrology insights, thoughtful digital products and expert guidance — all in one place.</p>
-    <div class="actions"><a class="btn gold" href="#you">Know Yourself <b>→</b></a><a class="btn outline" href="#services">Our Services</a></div>
+    <div class="actions"><a class="btn gold" href="#you">Know Yourself <b>→</b></a></div>
     <div class="socialproof"><span>Free kundali · No sign-up</span></div>
    </div>
    <div class="cosmos"><div class="zodiac"><div class="signs"><span>♈</span><span>♉</span><span>♊</span><span>♋</span><span>♌</span><span>♍</span><span>♎</span><span>♏</span></div><div class="zodiac-center">☼</div></div><div class="meditate">♟</div><div class="cosmic-label"><b>Your universe, understood.</b>Discover what makes you unique</div></div>
@@ -47,29 +48,21 @@ a.buy{display:inline-block}
  </div>
 </div>
 <main>
- <div class="wrap"><div class="features">
-  <div class="feature"><div class="feature-icon">✧</div><b>Personalized Insights</b><small>Know what’s meant for you</small></div>
-  <div class="feature"><div class="feature-icon">ϟ</div><b>Instant Access</b><small>Free tools, instant results</small></div>
-  <div class="feature"><div class="feature-icon">♙</div><b>Rooted in Tradition</b><small>Inspired by ancient wisdom</small></div>
-  <div class="feature"><div class="feature-icon">☏</div><b>Expert Guidance</b><small>Available by request</small></div>
- </div></div>
  <section id="you"><div class="wrap"><div class="section-head"><div class="eyebrow">Start here</div><h2>Know Yourself in Seconds</h2><p>Just your name and date of birth. Nothing is saved or sent.</p></div>
 <div class="pform"><input id="pn" placeholder="Your name (in English)" aria-label="Your name"><input id="pd" type="date" aria-label="Date of birth"><button class="pill" id="pf">Show my profile</button></div>
 <div id="pr" class="pgrid" aria-live="polite"></div>
-<p style="text-align:center"><a class="small-link" href="report.html#kundali">Know your birth time? Get the full kundali →</a></p></div></section>
+</div></section>
 <section id="products"><div class="wrap">
-  <div class="product-heading"><div class="section-head"><div class="eyebrow">Our collection</div><h2>Explore Our Astrology Products</h2><p>Practical guides and personalized reports for every part of your journey.</p></div><a class="small-link" href="#products">View all products →</a></div>
+  <div class="product-heading"><div class="section-head"><div class="eyebrow">Purna Atmagyan</div><h2>Explore Our Astrology Products</h2><p>Practical guides and personalized reports for every part of your journey.</p></div><a class="small-link" href="#products">View all products →</a></div>
   <div class="products">
-   <article class="product"><div class="product-art"><span>☸</span></div><div class="product-body"><div class="tag">Full report</div><h3>Kundali Report</h3><p>Career, marriage, money, health and your coming periods.</p><div class="product-foot"><div class="price">Free now</div><a class="buy" href="report.html#kundali">Create →</a></div></div></article><article class="product"><div class="product-art"><span>✧</span></div><div class="product-body"><div class="tag">Full report</div><h3>Numerology Report</h3><p>Your numbers, strengths and month-by-month year.</p><div class="product-foot"><div class="price">Free now</div><a class="buy" href="report.html#numbers">Create →</a></div></div></article></div>
+   <article class="product"><div class="product-art"><svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="#f6d99e" stroke-width="1.5" role="img" aria-label="Kundali chart"><path d="M2 2H98V98H2Z M2 2L98 98 M98 2L2 98 M50 2L98 50L50 98L2 50Z"/></svg></div><div class="product-body"><div class="tag">Full report</div><h3>Kundali</h3><p>Career, marriage, money, health and your coming periods.</p><div class="product-foot"><div class="price">Free now</div><a class="buy" href="report.html#kundali">Create →</a></div></div></article><article class="product"><div class="product-art"><svg viewBox="0 0 100 100" width="120" height="120" role="img" aria-label="Numerology grid"><path d="M2 2H98V98H2Z M34 2V98 M66 2V98 M2 34H98 M2 66H98" fill="none" stroke="#f6d99e" stroke-width="1.5"/><g fill="#f6d99e" font-size="18" text-anchor="middle"><text x="18" y="24">4</text><text x="50" y="24">9</text><text x="82" y="24">2</text><text x="18" y="56">3</text><text x="50" y="56">5</text><text x="82" y="56">7</text><text x="18" y="88">8</text><text x="50" y="88">1</text><text x="82" y="88">6</text></g></svg></div><div class="product-body"><div class="tag">Full report</div><h3>Ank Jyotish</h3><p>Your numbers, strengths and month-by-month year.</p><div class="product-foot"><div class="price">Free now</div><a class="buy" href="report.html#numbers">Create →</a></div></div></article></div>
  </div></section>
  
- <section class="testimonials" id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">Simple and clear</div><h2>How It Works</h2><p>Start free. Pay only if you want more depth.</p></div><div class="quotes"><article class="quote"><p>Enter your birth details and see your free kundali.</p><div class="person"><i>1</i>Step 1</div></article><article class="quote"><p>Explore the free tools for numerology, Vastu and muhurat.</p><div class="person"><i>2</i>Step 2</div></article><article class="quote"><p>Order a detailed report on WhatsApp if you wish.</p><div class="person"><i>3</i>Step 3</div></article></div></div></section>
- <section id="faq"><div class="wrap"><div class="section-head"><div class="eyebrow">Need to know</div><h2>Frequently Asked Questions</h2></div><div style="max-width:760px;margin:auto">
-  <details><summary>How do I get a paid report?</summary><p>Order on WhatsApp. We confirm the price and delivery time before you pay.</p></details><details><summary>What details are needed for a kundali?</summary><p>Your date, time and nearest city of birth.</p></details><details><summary>Are results guaranteed?</summary><p>No. Jyotish is for belief and reflection, not certainty.</p></details>
- </div></div></section>
+ 
+ 
  <div class="wrap"><div class="cta"><div><h2>Ready to Align Your Life with the Stars?</h2><p>Begin your journey of discovery with Kalchakra.</p></div><a class="btn gold" href="#products">Explore Now →</a></div></div>
 </main>
-<footer><div class="wrap"><div class="footer-top"><a class="brand" href="#top"><span class="brand-mark">☼</span> Kalchakra</a><div class="footer-links"><a href="#products">Products</a><a href="#about">About</a><a href="#faq">FAQs</a></div></div><div class="copyright"><span>© 2026 Kalchakra. All rights reserved.</span><span>Made with ✨ for seekers like you.</span></div></div></footer>
+<footer><div class="wrap"><div class="footer-top"><a class="brand" href="#top">Kalchakra</a></div><div class="copyright"><span>© 2026 Kalchakra. All rights reserved.</span><span>Made with ✨ for seekers like you.</span></div></div></footer>
 <script>const h=document.getElementById('hamb'),n=document.getElementById('navlinks');h.addEventListener('click',()=>n.classList.toggle('open'));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')));</script>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script src="js/profile.js"></script>
