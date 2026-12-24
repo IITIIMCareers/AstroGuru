@@ -1,4 +1,4 @@
-# GrahSaathi
+# Kalchakra
 index.html pages | css/style.css design | js/config.js prices and WhatsApp number
 js/calc.js astronomy | js/rules.js jyotish rules | js/app.js screens | js/sales.js ordering
 
