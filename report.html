@@ -84,7 +84,7 @@ button:hover{transform:translateY(-2px)}
 <main><h1 id="h">Kundali</h1>
 <form onsubmit="return false"><section>
 <label>Name<input id="n"></label><label>Date of birth<input type="date" id="d"></label>
-<div id="bt"><label>Time of birth (IST)<input type="time" id="t"></label><label>Nearest city (India)<select id="c"></select></label></div>
+<div id="bt"><label>Time of birth (local time)<input type="time" id="t"></label><label>Nearest city (India)<select id="c"></select></label></div>
 <button type="button" id="go">Create my report</button></section></form>
 <div id="out" aria-live="polite"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
@@ -147,7 +147,7 @@ $('go').onclick=()=>{const d=$('d').value,t=$('t').value;
 if(!d||(!num()&&!t)){$('out').textContent='Please fill in your birth details.';return}
 if(!window.Astronomy&&!num()){$('out').textContent='Could not load the calculator. Please reload.';return}
 const who=$('n').value.replace(/[<>&]/g,'');
-$('out').innerHTML=(who?`<h2>Report for ${who}</h2>`:'')+(num()?numbers(who,d):kundali(new Date(d+'T'+t+':00+05:30'),$('c').value))+'<p><small>Based on traditional beliefs, for reflection. It does not predict events. Lahiri ayanamsa (approximate).</small></p>'};
+$('out').innerHTML=(who?`<h2>Report for ${who}</h2>`:'')+(num()?numbers(who,d):kundali(new Date(d+'T'+t+':00'+(window.TZ||'+05:30')),$('c').value))+'<p><small>Based on traditional beliefs, for reflection. It does not predict events. Lahiri ayanamsa (approximate).</small></p>'};
 
 </script>
 
@@ -155,5 +155,6 @@ $('out').innerHTML=(who?`<h2>Report for ${who}</h2>`:'')+(num()?numbers(who,d):k
 
 
 <script src="js/predict.js"></script>
+<script src="js/kundali-api.js"></script>
 <script src="js/fun.js"></script>
 </body></html>
