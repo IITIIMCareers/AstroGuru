@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aaj Ka Panchang | Kalchakra</title>
+<meta name="claude:search" content="Daily Hindu Panchang with tithi, nakshatra, yoga, karana, sunrise, sunset, Rahu Kaal and Choghadiya for Indian cities.">
+<style>body{margin:0 auto;max-width:46rem;padding:1rem 1rem 6rem;background:#fdf8f2;color:#32105a;font:16px/1.55 system-ui,sans-serif;color-scheme:light}h1,h2{font-family:Georgia,serif}a{color:#5b22a0}
+section{background:#fff;border:1px solid #eadfd3;border-radius:20px;padding:1rem;margin:1rem 0;overflow-x:auto}input,select{font:inherit;padding:.6rem;border-radius:12px;border:1px solid #dcc9ee;background:#fff;color:inherit;width:100%}td{padding:4px 12px 4px 0;border-top:1px solid #f0e8f5}.good{color:#1b6e2a;font-weight:700}.avoid{color:#a4400f;font-weight:700}</style></head><body>
+<a href="index.html">← Kalchakra</a><h1>आज का पंचांग · Panchang</h1>
+<label>Date<input type="date" id="d"></label><label>City (IST)<select id="c"></select></label><div id="out" aria-live="polite"></div>
+<p><small>Calculated on this page with the Lahiri ayanamsa. Times are approximate, so confirm with your local panchang before an important ritual. Festival calendar not included yet.</small></p>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script><script src="js/panchang.js"></script>
+<script>
+const $=i=>document.getElementById(i),C={Delhi:[28.61,77.21],Mumbai:[19.08,72.88],Kolkata:[22.57,88.36],Chennai:[13.08,80.27],Bengaluru:[12.97,77.59],Hyderabad:[17.39,78.49],Pune:[18.52,73.86],Ahmedabad:[23.02,72.57],Jaipur:[26.91,75.79],Lucknow:[26.85,80.95],Patna:[25.59,85.14],Varanasi:[25.32,82.97]};
+for(const k in C)$('c').add(new Option(k));$('d').value=new Date(Date.now()+198e5).toISOString().slice(0,10);
+const t=d=>d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
+const when=d=>t(d)+', '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
+const card=(h,rows)=>`<section><h2>${h}</h2><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></section>`;
+function show(){if(!window.Astronomy){$('out').textContent='Could not load. Please reload.';return}if(!$('d').value)return;
+const p=panchang($('d').value,...C[$('c').value]),slot=s=>[`${t(s.from)} – ${t(s.to)}`,`<span class="${['Amrit','Shubh','Labh','Char'].includes(s.name)?'good':'avoid'}">${s.name}</span>`];
+$('out').innerHTML=card(p.weekday+' · at sunrise',p.limbs.map(l=>[l.limb[0].toUpperCase()+l.limb.slice(1),`<b>${l.name}</b><br><small>until ${when(l.ends)}</small>`]))
++card('Sun',[['Sunrise',t(p.rise)],['Sunset',t(p.set)]])
++card('Times to avoid',[['Rahu Kaal','rahu'],['Yamaganda','yamaganda'],['Gulika','gulika']].map(([n,k])=>[n,`<span class="avoid">${t(p[k][0])} – ${t(p[k][1])}</span>`]))
++card('Day Choghadiya',p.day.map(slot))+card('Night Choghadiya',p.night.map(slot))}
+$('d').onchange=$('c').onchange=show;show();
+</script></body></html>
