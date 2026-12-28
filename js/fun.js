@@ -40,3 +40,27 @@ p.querySelector('.kp-body').innerHTML='<p class="kp-msg">Pranaam! Main Chote Pan
 p.querySelector('form').onsubmit=e=>{e.preventDefault();const i=p.querySelector('input'),a=p.querySelector('.kp-answer');if(!i.value.trim())return;
 a.textContent=(Q.find(x=>x[0].test(i.value))||[0,'Hmm, gehra sawaal! Abhi main chhota hoon. Shaadi, job, kundali, number ya rang poochho. 🤓'])[1];a.hidden=false;i.value=''};
 })();
+// jelly buttons: lean to the cursor, wobble on hover, squash and bounce on press
+(()=>{
+const SEL='button,.btn,.pill,.buy';
+const css=document.createElement('style');
+css.textContent=`${SEL}{border-radius:999px!important;cursor:pointer;touch-action:manipulation;translate:var(--jx,0) var(--jy,0);transition:translate .18s ease-out,scale .25s cubic-bezier(.3,2.5,.5,1),box-shadow .25s!important;box-shadow:inset 0 3px 6px #ffffff90,inset 0 -4px 8px #7a4a1a33,0 6px 14px #39234f33!important}
+:is(${SEL}):not(:disabled):hover{scale:1.08;animation:jelly .7s ease;box-shadow:inset 0 3px 8px #ffffffb0,inset 0 -4px 8px #7a4a1a33,0 12px 24px #39234f44!important}
+:is(${SEL}).squish{scale:1.14 .8}
+@keyframes jelly{0%,100%{transform:scale(1)}25%{transform:scale(1.18,.82)}45%{transform:scale(.86,1.14)}65%{transform:scale(1.08,.93)}82%{transform:scale(.97,1.03)}}`;
+document.head.append(css);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const hit=e=>e.target.closest?.(SEL);
+const rest=b=>{b.style.removeProperty('--jx');b.style.removeProperty('--jy')};
+document.addEventListener('pointermove',e=>{const b=hit(e);if(!b||b.disabled||e.pointerType==='touch')return;
+const r=b.getBoundingClientRect(),pull=v=>Math.max(-9,Math.min(9,v*.25))+'px';
+b.style.setProperty('--jx',pull(e.clientX-r.left-r.width/2));b.style.setProperty('--jy',pull(e.clientY-r.top-r.height/2))});
+document.addEventListener('pointerout',e=>{const b=hit(e);if(b&&!b.contains(e.relatedTarget))rest(b)});
+let held;
+const release=()=>{if(!held)return;const b=held;held=null;b.classList.remove('squish');rest(b);
+b.animate?.([{transform:'scale(.85,1.2)'},{transform:'scale(1.15,.88)'},{transform:'scale(.95,1.05)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'})};
+document.addEventListener('pointerdown',e=>{const b=hit(e);if(b&&!b.disabled){held=b;b.classList.add('squish')}});
+addEventListener('pointerup',release);addEventListener('pointercancel',release);
+})();
+// Chote Pandit artwork
+document.querySelectorAll('.kp-face,.kp-avatar').forEach(e=>e.innerHTML='<img src="img/pandit.png" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">');
