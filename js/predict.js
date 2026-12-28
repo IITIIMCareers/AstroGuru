@@ -4,7 +4,7 @@ const JOB=['government, administration, leadership roles','hospitality, care, pu
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const box=(t,big,text,why)=>`<section class="deep"><h2>${t}</h2><p style="font-size:1.25rem"><b>${big}</b></p>${text}<details><summary>Why we say this</summary><p>${why}</p></details></section>`;
 function read(){
-const d=new Date($('d').value+'T'+$('t').value+':00+05:30'),[la,lo]=C[$('c').value],r=Math.PI/180,e=23.44*r,th=mod(Astronomy.SiderealTime(d)*15+lo)*r;
+const d=new Date($('d').value+'T'+$('t').value+':00'+(window.TZ||'+05:30')),[la,lo]=C[$('c').value],r=Math.PI/180,e=23.44*r,th=mod(Astronomy.SiderealTime(d)*15+lo)*r;
 const asc=sg(sid(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*r)*Math.sin(e)))/r,d));
 const P=planets(d),H=i=>(sg(P[i])-asc+12)%12+1,lord=h=>LORD[(asc+h-1)%12],inH=h=>G.map((_,i)=>i).filter(i=>H(i)===h);
 const nk=P[1]/(360/27),first=Math.floor(nk)%9,begin=d.getTime()-(nk%1)*YRS[first]*YR;
