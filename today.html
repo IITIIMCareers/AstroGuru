@@ -47,6 +47,7 @@ small{display:block;margin-top:16px;color:#6d5a80}
 <label class="lab" for="r">☾ Your Chandra rashi (Moon sign)</label><div class="pick"><span id="sym" aria-hidden="true"></span><select id="r"></select></div>
 <div id="out" aria-live="polite"></div>
 <a class="cta" href="report.html#kundali"><i>i</i>Don’t know your Moon sign? Make your free kundali →</a>
+<small>Lucky colour and numbers: <a href="https://freehoroscopeapi.com">Powered by FreeHoroscopeAPI</a></small>
 <small>Based on the Moon’s current transit, for reflection only. It is not medical or financial advice.</small></main>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
@@ -67,18 +68,30 @@ Network and ask for help|Meet friends or family|Note new income ideas|Enjoy an a
 Finish, don’t start|Offer space and kindness|Watch expenses|Sleep a little earlier`.split('\n').map(x=>x.split('|'));
 const W=[['Orange','#f28c28','Surya',1,'interviews and presentations'],['White','#ffffff','Chandra',2,'calm conversations and family time'],['Red','#c62828','Mangal',9,'exercise and bold tasks'],['Green','#2e7d32','Budh',5,'meetings, study and writing'],['Yellow','#f4c20d','Guru',3,'learning, advice and puja'],['Pink','#e8799f','Shukra',6,'dates, gatherings and creative work'],['Dark blue','#1a2a6c','Shani',8,'focused and patient work']];
 Z.forEach((z,i)=>{const a=i*Math.PI/6,t=document.createElementNS('http://www.w3.org/2000/svg','text');[['x',100+80*Math.sin(a)],['y',106-80*Math.cos(a)],['fill','#fff'],['font-size',18],['text-anchor','middle']].forEach(p=>t.setAttribute(...p));t.textContent=z;$('wg').append(t)});
-const now=new Date(),w=W[new Date(now.getTime()+198e5).getUTCDay()];
+const now=new Date(),dayNo=Math.floor((now.getTime()+198e5)/864e5);
 $('date').textContent=now.toLocaleDateString('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'});
-$('colour').innerHTML=`<div class="moon" aria-hidden="true"></div><div><h2>आज का शुभ रंग: <span id="sw" style="background:${w[1]}"></span> ${w[0]}</h2><p>Today is ${w[2]}’s day, and tradition links ${w[0].toLowerCase()} with ${w[2]}. Wear it for ${w[4]}.</p>⭐ Lucky number: <b class="num">${w[3]}</b></div>`;
 R.forEach((n,i)=>$('r').add(new Option(n,i)));
 const CARDS=[['Career · करियर','💼','📈','#f7e6fd','#dcb4ee'],['Love · प्रेम','❤️','💗','#fdeaf1','#f3bcd2'],['Money · धन','🪙','👛','#e9f6e8','#bcdcbc'],['Wellbeing · स्वास्थ्य','🪷','🧘','#e8efff','#bccbf3']];
 function show(){
 $('sym').textContent=Z[$('r').value];
+const w=W[(dayNo+ +$('r').value)%7];
+$('colour').innerHTML=`<div class="moon" aria-hidden="true"></div><div><h2>आज का शुभ रंग: <span id="sw" style="background:${w[1]}"></span> ${w[0]}</h2><p>Kalchakra’s pick for ${R[$('r').value]} today. ${w[0]} is traditionally linked with ${w[2]}. Wear it for ${w[4]}.</p>⭐ Lucky number: <b class="num">${w[3]}</b></div>`;
 if(!window.Astronomy){$('out').textContent='Could not load. Please reload.';return}
 const lon=Astronomy.Ecliptic(Astronomy.GeoVector('Moon',now,true)).elon-23.853-.013969*((now-Date.UTC(2000,0,1))/31557600000);
 const h=(Math.floor(((lon%360)+360)%360/30)-$('r').value+12)%12;
 $('out').innerHTML=CARDS.map(([t,i,art,bg,b],k)=>`<details style="--bg:${bg};--b:${b}"><summary><span class="ico">${i}</span><div><h2>${t}</h2><p>${H[h][k]}.</p></div><span class="chev" aria-hidden="true">⌄</span></summary><span class="art" aria-hidden="true">${art}</span><div class="more">Why: the Moon is in house ${h+1} from ${R[$('r').value]} today.</div></details>`).join('')}
 $('r').onchange=show;show();
+// reload if the page is reopened on a new day (IST)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Math.floor((Date.now()+198e5)/864e5)!==dayNo)location.reload()});
+// Lucky colour and numbers from FreeHoroscopeAPI (attribution required). The card drawn above stays if this fails.
+const EN='aries,taurus,gemini,cancer,leo,virgo,libra,scorpio,sagittarius,capricorn,aquarius,pisces'.split(',');
+async function lucky(){
+const i=+$('r').value;
+try{const res=await fetch('https://freehoroscopeapi.com/api/v1/lucky?sign='+EN[i]);if(!res.ok)return;
+const j=await res.json(),d=j.data||j,c=d.lucky_color||d.color,n=d.lucky_numbers||d.numbers;
+if(+$('r').value!==i||!c||!/^#[0-9a-f]{3,8}$/i.test(c.hex)||!/^[a-z ]+$/i.test(c.name)||!Array.isArray(n)||!n.every(Number.isInteger))return;
+$('colour').innerHTML=`<div class="moon" aria-hidden="true"></div><div><h2>आज का शुभ रंग: <span id="sw" style="background:${c.hex}"></span> ${c.name}</h2><p>Today’s pick for ${R[i]}, for fun.</p>⭐ Lucky numbers: <b class="num">${n.join(' · ')}</b></div>`}catch(e){}}
+$('r').addEventListener('change',lucky);lucky();
 </script>
 <script src="js/fun.js"></script>
 </body></html>
