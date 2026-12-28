@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalchakra: Free Kundali &amp; Rashifal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17132c;--plum:#39234f;--ink:#281d32;--muted:#746879;--cream:#fcf7f0;--paper:#fffaf4;--gold:#e7b968;--gold2:#f6d99e;--line:#eadfd3;--purple:#59376e;--shadow:0 12px 35px #37203b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.hero-shell{color:#fff;background:radial-gradient(ellipse at 76% 45%,#754b75 0,#3b294f 33%,#19152f 70%);position:relative;overflow:hidden}
+.hero-shell:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 44% 25%,#f4d49a 99%,transparent),radial-gradient(1px 1px at 85% 14%,#fff 99%,transparent),radial-gradient(1px 1px at 65% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 23% 78%,#e9c88b 99%,transparent);background-size:180px 160px;opacity:.8;pointer-events:none}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}.brand{font:700 29px "Playfair Display",serif;display:flex;align-items:center;gap:10px;color:var(--gold2)}.brand-mark{font-size:31px;line-height:1}.navlinks{display:flex;gap:34px;font-size:13px;color:#eee7f1}.navlinks a:hover{color:var(--gold2)}.navright{display:flex;gap:17px;align-items:center}.cart{font-size:21px;color:#f6e4c5}.pill{border:0;border-radius:99px;padding:13px 22px;background:linear-gradient(110deg,#f3cc83,#e8b65e);color:#21172a;font-size:12px;font-weight:700;box-shadow:0 5px 18px #0002}.hamb{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:50%;width:40px;height:40px}
+.hero{min-height:440px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:35px 0 54px;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#b07b39}.hero .eyebrow{color:var(--gold2)}h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600}h1{font-size:clamp(44px,5.4vw,68px);line-height:1.05;letter-spacing:-.035em;margin:18px 0 16px;max-width:590px}h1 span{color:var(--gold2)}.hero-copy{font-size:15px;line-height:1.8;color:#e0d6e6;max-width:470px}.actions{display:flex;align-items:center;gap:15px;margin-top:27px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;padding:14px 22px;font-size:12px;font-weight:700}.btn.gold{background:linear-gradient(110deg,#f4d08d,#e8b65e);color:#24172b}.btn.outline{border:1px solid #ffffff66;color:white}.socialproof{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:11px;color:#e8deeb}.avatars{display:flex}.avatars i{width:27px;height:27px;border:2px solid #332242;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#e6b68b,#7e5667);font-style:normal;font-size:12px;margin-left:-6px}.avatars i:first-child{margin-left:0}
+.cosmos{height:365px;display:grid;place-items:center;position:relative}.zodiac{width:min(345px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid #f0c879b0;display:grid;place-items:center;position:relative;box-shadow:0 0 75px #e6ad6840,inset 0 0 55px #e6ad6820}.zodiac:before,.zodiac:after{content:"";position:absolute;border:1px solid #e9c27c88;border-radius:50%;inset:28px}.zodiac:after{inset:67px;border-style:dashed}.zodiac-center{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#ffe6aa 0,#d99456 33%,#75426c 72%);box-shadow:0 0 65px #f5bd6d99;color:#fff;font-size:52px}.signs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:22px "Playfair Display",serif;color:#f4d18b}.signs span{position:absolute}.signs span:nth-child(1){top:7%;left:47%}.signs span:nth-child(2){top:20%;right:15%}.signs span:nth-child(3){right:5%;top:47%}.signs span:nth-child(4){bottom:18%;right:17%}.signs span:nth-child(5){bottom:6%;left:47%}.signs span:nth-child(6){bottom:19%;left:15%}.signs span:nth-child(7){left:5%;top:47%}.signs span:nth-child(8){top:20%;left:15%}.meditate{position:absolute;bottom:2px;right:17%;font-size:72px;filter:drop-shadow(0 0 12px #f2c88a)}.cosmic-label{position:absolute;bottom:7%;left:0;background:#fffaf0e8;color:var(--ink);padding:12px 16px;border-radius:12px;font-size:10px;box-shadow:var(--shadow)}.cosmic-label b{display:block;font:600 17px "Playfair Display",serif}
+.features{margin-top:-1px;background:#fff9f1;border:1px solid #f0e5d8;border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);padding:20px 8px;box-shadow:var(--shadow);position:relative;z-index:3}.feature{text-align:center;padding:4px 15px;border-right:1px solid #e8d8c7}.feature:last-child{border:0}.feature-icon{font-size:25px;color:#b7792e}.feature b{display:block;font-size:12px;margin:7px 0 4px}.feature small{font-size:10px;color:var(--muted)}
+section{padding:65px 0}.section-head{text-align:center;max-width:620px;margin:0 auto 30px}.section-head .eyebrow{color:#9a6936}.section-head h2{font-size:clamp(30px,4vw,42px);margin:9px 0 8px;letter-spacing:-.025em}.section-head p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.product-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.product-heading .section-head{text-align:left;margin:0}.small-link{font-size:11px;color:var(--purple);border:1px solid #d9c5af;padding:10px 15px;border-radius:50px;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{border:1px solid #eee2d6;border-radius:15px;background:var(--paper);overflow:hidden;box-shadow:0 5px 20px #39243b08;transition:.25s}.product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.product-art{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#d8c4a6,#f4e7d6)}.product-art:before,.product-art:after{content:"";position:absolute;width:125px;height:125px;border:1px solid #6b4b5266;border-radius:50%}.product-art:after{width:88px;height:88px;border-style:dashed}.product-art span{font-size:46px;z-index:1;color:#63414a}.product:nth-child(2) .product-art{background:linear-gradient(135deg,#f0c9c4,#f8e8e1)}.product:nth-child(3) .product-art{background:linear-gradient(135deg,#aeb6ca,#e4e4e9)}.product:nth-child(4) .product-art{background:linear-gradient(135deg,#392c55,#9275a6)}.product:nth-child(4) .product-art span{color:#f5d795}.product-body{padding:15px}.tag{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#976a38;font-weight:700}.product h3{font-size:18px;margin:7px 0 5px}.product p{font-size:11px;line-height:1.55;color:var(--muted);min-height:35px;margin:0}.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-size:16px;font-weight:700}.buy{border:0;background:#f0cf95;border-radius:50px;padding:9px 13px;font-size:10px;font-weight:700;color:#2c2031}
+.service-band{background:#f2e7d9;border:1px solid #edddca;border-radius:20px;display:grid;grid-template-columns:1fr .8fr 1fr;align-items:center;gap:20px;padding:28px 34px;overflow:hidden}.service-band h2{font-size:34px;line-height:1.1;margin:10px 0}.service-band p{font-size:12px;line-height:1.7;color:#706275}.service-art{font-size:112px;text-align:center;color:#a9783d;filter:drop-shadow(0 10px 12px #88633a33)}.service-list{display:grid;gap:17px}.service-list div{display:flex;align-items:center;gap:12px;font-size:11px;line-height:1.4}.service-list i{width:36px;height:36px;border:1px solid #9d7c91;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;flex:none}
+.testimonials{background:#f7efe7}.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.quote{background:#fffaf5;border:1px solid #eee1d5;border-radius:14px;padding:18px;box-shadow:0 5px 18px #39243b08}.quote p{font-size:12px;line-height:1.65;margin:0 0 15px}.person{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700}.person i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e4c8b2;font-style:normal}.stars{margin-left:auto;color:#d99b32;letter-spacing:2px}
+.cta{margin:58px auto 0;border-radius:18px;padding:28px 35px;background:radial-gradient(ellipse at 80% 30%,#62416b,#2c1d42 65%,#1c1730);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden}.cta:after{content:"✺";position:absolute;right:28%;font-size:130px;color:#f1d18a18}.cta h2{font-size:27px;margin:0 0 5px}.cta p{font-size:12px;color:#d9cddd;margin:0}
+footer{padding:32px 0 20px}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:20px}.footer-links{display:flex;gap:24px;font-size:11px;color:#64586a}.socials{display:flex;gap:15px;color:var(--purple)}.copyright{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;font-size:10px;color:#887b89}
+@media(max-width:850px){.navlinks{gap:17px}.products{grid-template-columns:repeat(2,1fr)}.service-band{grid-template-columns:1fr 1fr}.service-art{display:none}.hero{grid-template-columns:1fr 1fr}.cosmos{height:300px}.zodiac{width:280px}}
+@media(max-width:620px){.wrap{width:min(100% - 34px,500px)}nav{height:68px}.navlinks{display:none;position:absolute;top:67px;left:0;right:0;background:#211832;padding:20px 24px;flex-direction:column}.navlinks.open{display:flex}.hamb{display:block}.navright .pill{display:none}.hero{grid-template-columns:1fr;padding:40px 0 30px}.hero h1{font-size:48px}.cosmos{height:285px}.zodiac{width:260px}.features{grid-template-columns:repeat(2,1fr);gap:15px 0;padding:17px 5px}.feature:nth-child(2){border-right:0}.feature:nth-child(-n+2){padding-bottom:14px;border-bottom:1px solid #e8d8c7}.feature:nth-child(n+3){padding-top:14px}.product-heading{align-items:start;gap:12px}.product-heading .section-head h2{font-size:29px}.products{gap:11px}.product-art{height:120px}.product-body{padding:12px}.product h3{font-size:16px}.product p{font-size:10px}.buy{padding:8px 10px}.service-band{grid-template-columns:1fr;padding:24px}.service-band h2{font-size:30px}.service-list{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}.cta{padding:25px;align-items:flex-start;flex-direction:column}.cta h2{font-size:24px}.footer-top{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.copyright{gap:10px;flex-direction:column}}
+a.buy{display:inline-block}
+.pform{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pform input{font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;min-width:220px}.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}.pgrid .feature{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px}
+nav .hamb{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;flex-direction:column;gap:12px;background:#19152f;border:1px solid #ffffff33;border-radius:14px;padding:16px 24px;z-index:9}.navlinks.open{display:flex}.product-art svg{position:relative}#pr .feature{position:relative}#pr .num{display:block;font:600 30px "Playfair Display",serif;color:#9a5f22}#pr .q{display:block;font-size:14px;font-weight:700;text-transform:capitalize;color:var(--ink);margin-top:4px}.why{position:absolute;top:6px;right:8px;border:1px solid var(--line);background:none;border-radius:50%;width:24px;height:24px;color:#59376e}#tip{border:0;border-radius:16px;padding:24px;max-width:320px;color:#281d32;background:#fffaf4}#tip::backdrop{background:#0008}#tip button{float:right;border:0;background:none;font-size:24px;color:#281d32}
+.product-art{background:#fbeed3!important;display:grid;place-items:center;min-height:150px}.product-art:before,.product-art:after{display:none}.product-art svg path{stroke:#39234f;stroke-width:2.2}.product-art svg text{fill:#39234f;font-weight:700}
+</style>
+
+<style>
+/* Kalchakra bubble universe refresh */
+:root{--bubble-ink:#281d32;--bubble-plum:#39234f;--bubble-gold:#e8b65e;--bubble-cream:#fcf7f0;--bubble-line:#eadfd3}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(circle at 8% 12%,#f1d9f0 0 5px,transparent 6px),radial-gradient(circle at 92% 30%,#f7e4bd 0 7px,transparent 8px),radial-gradient(circle at 14% 78%,#e7dff2 0 4px,transparent 5px);background-size:180px 190px}
+@keyframes bubbleFloat{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-9px) translateX(3px)}}
+@keyframes bubblePop{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 0 0 #e8b65e22}50%{box-shadow:0 0 0 10px #e8b65e08}}
+.bubble-deco{position:fixed;z-index:0;pointer-events:none;border-radius:50%;border:1px solid #d9bde4aa;background:linear-gradient(135deg,#fff9 0%,#eadcf344 100%);animation:bubbleFloat 6s ease-in-out infinite}
+.bubble-deco.one{width:42px;height:42px;top:24%;right:2%}.bubble-deco.two{width:22px;height:22px;top:68%;left:2%;animation-delay:-2s}.bubble-deco.three{width:30px;height:30px;bottom:12%;right:8%;animation-delay:-4s}
+section,.product,.feature,.quote{transition:transform .25s ease,box-shadow .25s ease}
+section:hover,.product:hover,.quote:hover{transform:translateY(-3px);box-shadow:0 14px 35px #39243b16}
+button,.btn,.pill,.buy{transition:transform .2s ease,filter .2s ease}
+button:hover,.btn:hover,.pill:hover,.buy:hover{transform:translateY(-2px);filter:saturate(1.12)}
+button:active,.btn:active,.pill:active,.buy:active{transform:scale(.97)}
+#kp-launch{position:fixed;right:22px;bottom:20px;z-index:1001;border:0;border-radius:999px;padding:10px 17px 10px 10px;background:linear-gradient(135deg,#38234f,#684879);color:#fff;box-shadow:0 10px 30px #24142c44;display:flex;align-items:center;gap:10px;font:700 13px system-ui;animation:bubbleFloat 4s ease-in-out infinite}
+#kp-launch .kp-face{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe8b2,#e6b65e);color:#39234f;font-size:23px;border:2px solid #fff8}
+#kp-panel section{padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}#kp-panel{position:fixed;right:22px;bottom:84px;width:min(350px,calc(100vw - 28px));z-index:1002;background:#fffaf4;border:1px solid #e7d7c9;border-radius:23px;box-shadow:0 20px 65px #21152c40;overflow:hidden;display:none;color:#281d32}
+#kp-panel.open{display:block;animation:kpIn .22s ease-out}
+@keyframes kpIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.kp-head{background:radial-gradient(circle at 85% 10%,#76527f,#2b1c42 70%);color:#fff;padding:16px;display:flex;align-items:center;gap:11px}
+.kp-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f2cf8c;color:#342044;font-size:25px;box-shadow:0 0 0 5px #ffffff17}
+.kp-head strong{display:block;font:700 17px Georgia,serif}.kp-head small{color:#e8d9ef}
+.kp-close{margin-left:auto;background:#ffffff1c!important;color:white!important;border:0!important;border-radius:50%!important;width:32px!important;height:32px!important;padding:0!important}
+.kp-body{padding:15px;max-height:320px;overflow:auto}
+.kp-msg{padding:11px 13px;border-radius:16px 16px 16px 4px;background:#f1e8f4;font-size:13px;line-height:1.5;margin:0 0 12px}
+.kp-quick{display:flex;flex-wrap:wrap;gap:7px}.kp-quick button{width:auto!important;margin:0!important;padding:8px 11px!important;border-radius:99px!important;background:#fff!important;border:1px solid #dfcfe4!important;color:#523660!important;font-size:11px!important}
+.kp-answer{margin-top:12px;padding:11px 13px;background:#fff1d8;border-radius:15px;font-size:13px;line-height:1.5}
+.kp-foot{padding:10px 15px;border-top:1px solid #eee2d7;color:#887b89;font-size:10px}
+.visual-heading{display:flex;align-items:center;gap:9px}
+.visual-heading .visual-icon{width:37px;height:37px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#f8e7c4,#eee0f1);font-size:19px}
+.result-visual{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 2px}
+.result-chip{border:1px solid #eadfd3;background:#fffdf9;border-radius:99px;padding:6px 10px;font-size:11px;color:#654c6c}
+.result-note{border-left:3px solid #d5a34e;background:#fff6e6;padding:10px 12px;border-radius:0 12px 12px 0;font-size:12px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:520px){#kp-launch{right:12px;bottom:12px}#kp-panel{right:10px;bottom:76px}}
+
+/* Home page emphasis */
+.hero-shell{isolation:isolate}.hero-shell:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #f5d79555;border-radius:50%;right:8%;top:18%;animation:orbitSpin 38s linear infinite;pointer-events:none}
+.hero h1 span{ text-shadow:0 0 28px #f6d99e55}
+.zodiac{animation:softGlow 5s ease-in-out infinite}.zodiac-center{animation:bubblePop 5s ease-in-out infinite}
+.features{backdrop-filter:blur(10px)}.feature-icon{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#f7e9d3;box-shadow:0 5px 18px #8b63301c}
+#you{background:radial-gradient(circle at 12% 20%,#f2e6f5 0,transparent 28%),transparent}
+#pr .feature{box-shadow:0 8px 22px #39243b0b;border-radius:18px;animation:bubbleFloat 6s ease-in-out infinite}
+#pr .feature:nth-child(even){animation-delay:-2s}
+.product{border-radius:22px}.product-art{min-height:165px!important}.product-art svg,.product-art span{filter:drop-shadow(0 8px 10px #39234f22)}
+.product:first-child{outline:2px solid #e9c77f;outline-offset:3px}
+.product:first-child:before{content:"DAILY FRESH";position:absolute}
+.cta{box-shadow:0 18px 45px #281d3225}
+</style>
+</head>
+<body>
+<div class="hero-shell" id="top">
+ <div class="wrap">
+  <nav>
+   <div style="display:flex;align-items:center;gap:12px"><button class="hamb" id="hamb" aria-label="Open menu">☰</button><a class="brand" href="#top">Kalchakra</a></div>
+   <div class="navlinks" id="navlinks"><a href="#you">Know Yourself</a><a href="today.html">Rashifal</a><a href="report.html#kundali">Kundali</a><a href="report.html#numbers">Ank Jyotish</a></div>
+   <div class="navright"><a class="cart" href="#products" aria-label="Cart">♧</a><a class="pill" href="report.html#kundali">Get Started</a></div>
+  </nav>
+  <div class="hero">
+   <div>
+    <div class="eyebrow">Ancient wisdom · A modern perspective</div>
+    <h1>Discover Your<br><span>Cosmic</span> Blueprint</h1>
+    <p class="hero-copy">Personalized astrology insights, thoughtful digital products and expert guidance — all in one place.</p>
+    <div class="actions"><a class="btn gold" href="#you">Know Yourself <b>→</b></a></div>
+    <div class="socialproof"><span>Free kundali · No sign-up</span></div>
+   </div>
+   <div class="cosmos"><div class="zodiac"><div class="signs"><span>♈</span><span>♉</span><span>♊</span><span>♋</span><span>♌</span><span>♍</span><span>♎</span><span>♏</span></div><div class="zodiac-center">☼</div></div><div class="meditate">♟</div><div class="cosmic-label"><b>Your universe, understood.</b>Discover what makes you unique</div></div>
+  </div>
+ </div>
+</div>
+<main>
+ <section id="you"><div class="wrap"><div class="section-head"><div class="eyebrow">Start here</div><h2>Know Yourself in Seconds</h2><p>Just your name and date of birth. Nothing is saved or sent.</p></div>
+<div class="pform"><input id="pn" placeholder="Your name (in English)" aria-label="Your name"><input id="pd" type="date" aria-label="Date of birth"><button class="pill" id="pf">Show my profile</button></div>
+<div id="pr" class="pgrid" aria-live="polite"></div>
+</div></section>
+<section id="products"><div class="wrap">
+  <div class="product-heading"><div class="section-head"><div class="eyebrow">Purna Atmagyan</div><h2>Explore Our Astrology Products</h2><p>Practical guides and personalized reports for every part of your journey.</p></div><a class="small-link" href="#products">View all products →</a></div>
+  <div class="products">
+   <article class="product"><div class="product-art"><span style="font-size:56px;color:#39234f">☾</span></div><div class="product-body"><div class="tag">Updated daily</div><h3>Aaj Ka Rashifal</h3><p>Career, love, money, wellbeing and today’s lucky colour.</p><div class="product-foot"><div class="price">Free</div><a class="buy" href="today.html">Read →</a></div></div></article><article class="product"><div class="product-art"><svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="#f6d99e" stroke-width="1.5" role="img" aria-label="Kundali chart"><path d="M2 2H98V98H2Z M2 2L98 98 M98 2L2 98 M50 2L98 50L50 98L2 50Z"></path></svg></div><div class="product-body"><div class="tag">Full report</div><h3>Kundali</h3><p>Career, marriage, money, health and your coming periods.</p><div class="product-foot"><div class="price">Free now</div><a class="buy" href="report.html#kundali">Create →</a></div></div></article><article class="product"><div class="product-art"><svg viewBox="0 0 100 100" width="120" height="120" role="img" aria-label="Numerology grid"><path d="M2 2H98V98H2Z M34 2V98 M66 2V98 M2 34H98 M2 66H98" fill="none" stroke="#f6d99e" stroke-width="1.5"></path><g fill="#f6d99e" font-size="18" text-anchor="middle"><text x="18" y="24">4</text><text x="50" y="24">9</text><text x="82" y="24">2</text><text x="18" y="56">3</text><text x="50" y="56">5</text><text x="82" y="56">7</text><text x="18" y="88">8</text><text x="50" y="88">1</text><text x="82" y="88">6</text></g></svg></div><div class="product-body"><div class="tag">Full report</div><h3>Ank Jyotish</h3><p>Your numbers, strengths and month-by-month year.</p><div class="product-foot"><div class="price">Free now</div><a class="buy" href="report.html#numbers">Create →</a></div></div></article></div>
+ </div></section>
+ 
+ 
+ 
+ <div class="wrap"><div class="cta"><div><h2>Ready to Align Your Life with the Stars?</h2><p>Begin your journey of discovery with Kalchakra.</p></div><a class="btn gold" href="#products">Explore Now →</a></div></div>
+</main>
+<footer><div class="wrap"><div class="footer-top"><a class="brand" href="#top">Kalchakra</a></div><div class="copyright"><span>© 2026 Kalchakra. All rights reserved.</span><span>Made with ✨ for seekers like you.</span></div></div></footer>
+<script>const h=document.getElementById('hamb'),n=document.getElementById('navlinks');h.addEventListener('click',()=>n.classList.toggle('open'));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')));</script>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="js/profile.js"></script>
+
+<div class="bubble-deco one"></div><div class="bubble-deco two"></div><div class="bubble-deco three"></div>
+
+<script src="js/fun.js"></script>
+</body></html>
