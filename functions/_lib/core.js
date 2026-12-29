@@ -41,6 +41,6 @@ await db(env,q+'&status=eq.created','PATCH',{status:'paid',razorpay_payment_id:p
 const [o]=await db(env,q);if(!o||o.status!=='paid')throw new Error('order not found');
 const link=origin+'/api/report?id='+o.id;
 const [claim]=await db(env,q+'&email_sent=is.false','PATCH',{email_sent:true});
-if(claim){try{const r=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({sender:{name:'Kalchakra',email:env.SENDER_EMAIL},to:[{email:o.email,name:o.name}],subject:'Your Kalchakra '+o.product,htmlContent:`<p><a href="${link}">Open your report online</a></p>`+report(o)})});if(!r.ok)throw 0}
+if(claim){try{const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:'Kalchakra <'+env.SENDER_EMAIL+'>',to:[o.email],subject:'Your Kalchakra '+o.product,html:`<p><a href="${link}">Open your report online</a></p>`+report(o)})});if(!r.ok)throw 0}
 catch(e){await db(env,q,'PATCH',{email_sent:false})}}
 return link}
